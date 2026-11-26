@@ -117,6 +117,15 @@ Statements are kept as close to the paper as Lean allows; where Lean
 forces an extra hypothesis or a sharper formulation, this is recorded
 in the doc-string.
 
+## Real-world networks
+
+The directory [`realworld`](realworld) is independent of the Lean
+project: it contains the Python code and the derived data of the
+subsection "Two real-world networks" of the paper (shells and harmonic
+centrality in the Twitch Gamers graph and in six snapshots of the
+Internet AS graph, against the mean-field prediction). See its
+[README](realworld/README.md).
+
 ## Building
 
 ```

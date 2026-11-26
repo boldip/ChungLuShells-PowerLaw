@@ -1,1 +1,4 @@
 /.lake/
+/realworld/raw/
+__pycache__/
+*.pdf
