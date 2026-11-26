@@ -4,13 +4,23 @@
   With `d_min = 1` the paper has `α = γ-1`, `w_max = n^(1/(γ-1))`
   and `S ∼ ((γ-1)/(γ-2)) n`.  The sufficient clique condition for the
   first `i` vertices is `w_max² · i^(2/(1-γ)) ≥ S` (i.e. `w_i² ≥ S`),
-  and the paper derives that this holds exactly for
-  `i ≤ (w_max/√S)^(γ-1) = ((γ-2)/(γ-1))^((γ-1)/2) · n^((3-γ)/2)`.
+  which holds exactly for `i ≤ x_n = n S^(-(γ-1)/2)`, so that
+  `|C̄_n| = ⌊x_n⌋` with the exact `S`.
 
-  We verify: (1) the boundary evaluation; (2) that the clique condition
-  holds for positive `i` below the boundary and fails above it — i.e.
-  the set of `i` satisfying the condition is exactly the initial
-  segment claimed in the theorem; (3) Remark `rem:imax-sharp`: the
+  IDEALIZED `S`.  Items (1) and (2) below take `S` to be exactly
+  `((γ-1)/(γ-2)) n`, its asymptotic value, for which
+  `x_n = ((γ-2)/(γ-1))^((γ-1)/2) · n^((3-γ)/2)`.  The true `S` is
+  smaller by `Θ(w_max)` (inequality `eqn:S-sharp` of the paper), which
+  multiplies `x_n` by `1 + Θ(n^(-(γ-2)/(γ-1)))`; this is why the
+  theorem states the closed form only up to that factor, and why the
+  floor of the idealized value is not `|C̄_n|` when `γ < 1+√2`.  The
+  sum-to-integral comparison giving `eqn:S-sharp` is not formalized.
+
+  We verify: (1) the boundary evaluation (idealized `S`); (2) that the
+  clique condition holds for positive `i` below the boundary and fails
+  above it (idealized `S`), i.e. the set of `i` satisfying the condition
+  is exactly an initial segment; (3) Remark `rem:imax-sharp`, which is
+  stated for an arbitrary `x_n ≥ 0` and so holds for the exact `S`: the
   exact pairwise criterion `w_{k-1} w_k ≥ S`, equivalent to
   `k(k-1) ≤ x_n²`, admits `⌊x_n⌋` always, admits `⌊x_n⌋+1` exactly
   when `⌊x_n⌋(1-2f) ≤ f²` (`f` the fractional part of `x_n`), and
@@ -24,13 +34,15 @@ namespace ChungLuShells
 
 variable {γ n : ℝ}
 
-/-- The claimed main-clique size, as a function of `n` and `γ`. -/
+/-- The leading-order main-clique size, as a function of `n` and `γ`:
+the threshold `x_n` computed with the idealized `S = ((γ-1)/(γ-2)) n`
+(see the module header). -/
 noncomputable def cliqueBound (γ n : ℝ) : ℝ :=
   ((γ - 2) / (γ - 1)) ^ ((γ - 1) / 2) * n ^ ((3 - γ) / 2)
 
 /-- Boundary identity: at `i = cliqueBound γ n` the clique condition is
 an equality, `K² · i^(2/(1-γ)) = S`, where `K = n^(1/(γ-1))` and
-`S = ((γ-1)/(γ-2)) n`. -/
+`S = ((γ-1)/(γ-2)) n` (idealized `S`, see the module header). -/
 theorem clique_boundary (h2 : 2 < γ) (h3 : γ < 3) (hn : 0 < n) :
     (n ^ (1 / (γ - 1))) ^ (2:ℝ) * (cliqueBound γ n) ^ (2 / (1 - γ))
       = (γ - 1) / (γ - 2) * n := by

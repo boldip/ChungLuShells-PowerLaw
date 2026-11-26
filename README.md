@@ -22,10 +22,14 @@ machine-checked.
   of the loop-free variant (including the bounds S − n ≤ E[2m] ≤ S and
   the fact that admissibility makes the clamp in p_ij superfluous) are
   verified in `CLBasics.lean`.
-- The clique threshold computation of Theorem `thm:mainclique` — the
-  condition w_max²·i^(2/(1−γ)) ≥ S holds exactly for i up to
+- The clique threshold computation of Theorem `thm:mainclique`, with S
+  replaced by its asymptotic value ((γ−1)/(γ−2))·n (the condition
+  w_max²·i^(2/(1−γ)) ≥ S then holds exactly for i up to
   ((γ−2)/(γ−1))^((γ−1)/2) · n^((3−γ)/2), with equality at the
-  boundary — is verified in `MainClique.lean`, together with Remark
+  boundary), is verified in `MainClique.lean`. The true S is smaller
+  by Θ(w_max), so the paper states this closed form only up to a factor
+  1 + O(n^(−(γ−2)/(γ−1))); that sum-to-integral step is on paper. The
+  same file verifies Remark
   `rem:imax-sharp`: the identity
   (⌊x⌋+2)(⌊x⌋+1) − x² = ⌊x⌋(3−2f) + 2 − f² > 0, the equivalence
   "(⌊x⌋+1)⌊x⌋ ≤ x² iff ⌊x⌋(1−2f) ≤ f²", and the sufficiency of
@@ -104,7 +108,7 @@ themselves live on paper, or in the cited references.
 |---|---|---|
 | `Exponents.lean` | Lemma `lemma:W` (exponent of *n*, multiplicative constant); Theorem `thm:main-shells` (exponent recursions for Γ(3−γ) and S + closed forms + in-proof steps); Corollary `lemma:main-shells-growth` (growth exponent δᵏ(1−δ)/2 > 0) | ✓ |
 | `Hypotheses.lean` | The regime inequalities behind the three theta-conditions of Remark `rem:uniform`: (γ−1)(γ−2) < 2; the base and step forms, and the unified δ^(k+1)/2 < 1/(γ−1) (bullet (b)) and δ^(k+1)/2 < δ/(1+δ) = 1 − 1/(γ−1) (bullet (d), with the identity); the R'_k exponent comparison | ✓ |
-| `MainClique.lean` | Theorem `thm:mainclique`: the boundary identity w_max²·i^(2/(1−γ)) = S at i = ((γ−2)/(γ−1))^((γ−1)/2) n^((3−γ)/2), plus both monotonicity directions (condition holds below, fails above); Remark `rem:imax-sharp` (floor identity, the ⌊x⌋+1 iff-criterion, the f ≥ 1/2 sufficiency) | ✓ |
+| `MainClique.lean` | Theorem `thm:mainclique`, leading order (idealized S = ((γ−1)/(γ−2))·n): the boundary identity w_max²·i^(2/(1−γ)) = S at i = ((γ−2)/(γ−1))^((γ−1)/2) n^((3−γ)/2), plus both monotonicity directions (condition holds below, fails above); Remark `rem:imax-sharp` (floor identity, the ⌊x⌋+1 iff-criterion, the f ≥ 1/2 sufficiency) | ✓ |
 | `CLBasics.lean` | Remark (min clamp superfluous under admissibility); Theorem `thm:chungluloop` (expected degree = wᵢ; expected degree sum = S; E[2m] = S + (∑wᵢ²)/S via 2∑_{i≤j} = ordered double sum + diagonal); loop-free variant (expected degree wᵢ(1−wᵢ/S), bounds S−n ≤ E[2m] ≤ S) | ✓ |
 | `GammaIntegral.lean` | Lemma `lemma:intGamma`: ∫₀^∞ t^(1−γ)(1−e^(−t)) dt = Γ(3−γ)/(γ−2), by the paper's integration by parts with both integrability checks | ✓ |
 | `Sandwich.lean` | The ingredients of the sandwich proofs: 1−p ≤ e^(−p); the waste function g with 0 ≤ g ≤ x and g ≤ x²/2 (via e^(−x) ≤ 1−x+x²/2); g ≤ h = min(x, x²/2), h nondecreasing; the Step-5 integrals ∫₁^T y^(2−γ) ≤ T^(3−γ)/(3−γ) and ∫_T^∞ y^(1−γ) = T^(2−γ)/(γ−2); the C_γ algebra and S(W/S)^(γ−1) = W(W/S)^(γ−2); log(1−p) ≥ −p−p² on [0,1/2] (via ψ and ψ′ = p(1−2p)/(1−p)); 1−e^(−ε) ≤ min(1,ε) | ✓ |
