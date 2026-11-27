@@ -27,13 +27,22 @@ Python 3 with `numpy`, `scipy`, `pandas` and `matplotlib` is needed.
 
 ```
 ./fetch.sh
-./shells.py twitch as-2026 as-2004 --plot realworld-shells.pdf \
-    --titles "Twitch gamers" "AS graph, January 2026"   # Table and figure
-./shells.py                                             # All the graphs
-./shells.py as-2026 --members 20                        # Who is in the clique and in each shell
+./shells.py twitch as-2004 as-2026 --plot realworld-shells.pdf   # Figure (one panel per graph)
+./shells.py                                                       # All the graphs: both tables
+./shells.py as-2004 as-2008 as-2012 as-2016 as-2020 as-2026 \
+    --seed caida                                                  # Shells around CAIDA's tier-1 clique
+./shells.py as-2026 --members 20                                  # Who is in the clique and in each shell
 ```
 
-Only the graphs that have a title are drawn. The harmonic centralities
+For each shell the script prints the mean-field and actual sizes (as
+fractions of the connected component of the seed), the lower bound of
+the harmonic-centrality theorem evaluated at the mean-field sizes (an
+estimate) and at the actual sizes (a certified bound: the script checks
+that every vertex of the shell satisfies it), and the minimum, mean and
+standard deviation of the actual harmonic centralities; for each graph
+it prints, among other things, the fraction of the component covered by
+the mean-field shells and the fraction eta^2 of the variance of
+harmonic centrality explained by the shell index. The harmonic centralities
 in `harmonic/` are exact and are part of the repository, so
 `harmonic.py` needs to be run only to recompute them: it takes minutes
 for the AS graphs and about six core-hours for Twitch (it uses all the
