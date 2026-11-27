@@ -16,6 +16,7 @@ predicts from the degree sequence alone.
 | `harmonic.py` | Exact harmonic centrality (breadth-first visits from all vertices) |
 | `harmonic/NAME.tsv` | Its output: one line `identifier<TAB>harmonic` per vertex |
 | `shells.py` | Greedy clique, shells, mean-field prediction, lower bound, table and figure of the paper |
+| `robustness.py` | Robustness checks of the AS graph: without Hurricane Electric, CAIDA serial-2 data, degree-preserving rewirings (fixed seed) |
 
 The graphs are `twitch` and `as-2004`, `as-2008`, `as-2012`, `as-2016`,
 `as-2020`, `as-2026`. Identifiers are the numeric ids of the Twitch
@@ -32,6 +33,7 @@ Python 3 with `numpy`, `scipy`, `pandas` and `matplotlib` is needed.
 ./shells.py as-2004 as-2008 as-2012 as-2016 as-2020 as-2026 \
     --seed caida                                                  # Shells around CAIDA's tier-1 clique
 ./shells.py as-2026 --members 20                                  # Who is in the clique and in each shell
+./robustness.py                                                   # Robustness table (a few minutes)
 ```
 
 For each shell the script prints the mean-field and actual sizes (as
@@ -51,7 +53,8 @@ cores: a quarter of an hour on 24 of them).
 ## Data sources
 
 - The CAIDA AS Relationships Dataset, serial-1, snapshots of 1 January
-  2004, 2008, 2012, 2016, 2020 and 2026,
+  2004, 2008, 2012, 2016, 2020 and 2026, and serial-2, snapshot of 1
+  January 2026 (used only by `robustness.py`),
   <https://www.caida.org/catalog/datasets/as-relationships/>. Two ASes
   are adjacent if the dataset lists a relationship (of any kind)
   between them. The names of the ASes come from the CAIDA AS

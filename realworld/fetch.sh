@@ -1,6 +1,7 @@
 #!/bin/bash
 # Downloads the raw data of the real-world experiment into raw/:
-#  - six January snapshots of the CAIDA AS Relationships dataset (serial-1);
+#  - six January snapshots of the CAIDA AS Relationships dataset (serial-1),
+#    and the January 2026 snapshot of serial-2 (for robustness.py);
 #  - the CAIDA AS Organizations file of January 2026 (names of the ASes);
 #  - the Twitch Gamers social network from SNAP.
 # The files are not redistributed here: please comply with the CAIDA
@@ -14,6 +15,10 @@ for d in 20040101 20080101 20120101 20160101 20200101 20260101; do
         bunzip2 raw/$d.as-rel.txt.bz2
     fi
 done
+if [[ ! -f raw/20260101.as-rel2.txt ]]; then  # serial-2, for robustness.py
+    curl -fsS -o raw/20260101.as-rel2.txt.bz2 https://publicdata.caida.org/datasets/as-relationships/serial-2/20260101.as-rel2.txt.bz2
+    bunzip2 raw/20260101.as-rel2.txt.bz2
+fi
 if [[ ! -f raw/20260101.as-org2info.txt ]]; then
     curl -fsS -o raw/20260101.as-org2info.txt.gz https://publicdata.caida.org/datasets/as-organizations/20260101.as-org2info.txt.gz
     gunzip raw/20260101.as-org2info.txt.gz
