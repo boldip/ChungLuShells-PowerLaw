@@ -70,8 +70,9 @@ machine-checked.
 - The regime inequalities used to check the three conditions of
   `eqn:theta-conditions` in Part 3 of the martingale proof — in
   particular (γ−1)(γ−2) < 2 on (2,3), δ^(k+1)/2 < 1/(γ−1) for all
-  k ≥ 0 (bullet (b)), and δ^(k+1)/2 < δ/(1+δ) = 1 − 1/(γ−1) for all
-  k ≥ 0 (bullet (d), including the identity) — are verified in
+  k ≥ 0 (hypothesis (b) of Lemma `lemma:whaloweight`), and
+  δ^(k+1)/2 < δ/(1+δ) = 1 − 1/(γ−1) for all k ≥ 0 (hypothesis (c),
+  including the identity) — are verified in
   `Hypotheses.lean`.
 - The supporting inequalities of the martingale proof — the conditional
   variance bound ∑ w_v² q_v(1−q_v) ≤ w_max ∑ w_v q_v, the positivity of
@@ -95,11 +96,12 @@ The asymptotic and probabilistic scaffolding — the ∼ and o(·) calculus
 over families of weight vectors, the sum-to-integral comparisons for
 monotone integrands in the proofs of `lemma:whalo` and
 `lemma:whaloweight`, the measure-theoretic side of the exploration
-filtration (the principle of deferred decisions and the conditional
-Chernoff bound), and the results imported from the literature (the
+filtration (the principle of deferred decisions, including the
+exploration step `lemma:explore`, and the conditional Chernoff bound), and the results imported from the literature (the
 ultra-small-world lemma `lem:distance-upper`, via van der Hofstad's
-*Random Graphs and Complex Networks* vol. 2, Chapter 6, and the law of
-large numbers for the giant component, via vdH vol. 2 /
+*Random Graphs and Complex Networks* vol. 2, Chapter 6, transferred from
+the Norros-Reittu graph by a coupling, and the law of large numbers for
+the giant component, via vdH vol. 2 /
 Bollobás–Janson–Riordan) — is **not** formalized: every inequality our
 own arguments consume is machine-checked, but those arguments
 themselves live on paper, or in the cited references.
@@ -109,7 +111,7 @@ themselves live on paper, or in the cited references.
 | Lean file | Paper result | Status |
 |---|---|---|
 | `Exponents.lean` | Lemma `lemma:W` (exponent of *n*, multiplicative constant); Theorem `thm:main-shells` (exponent recursions for Γ(3−γ) and S + closed forms + in-proof steps); Corollary `lemma:main-shells-growth` (growth exponent δᵏ(1−δ)/2 > 0) | ✓ |
-| `Hypotheses.lean` | The regime inequalities behind the three theta-conditions of Remark `rem:uniform`: (γ−1)(γ−2) < 2; the base and step forms, and the unified δ^(k+1)/2 < 1/(γ−1) (bullet (b)) and δ^(k+1)/2 < δ/(1+δ) = 1 − 1/(γ−1) (bullet (d), with the identity); the R'_k exponent comparison | ✓ |
+| `Hypotheses.lean` | The regime inequalities behind the three theta-conditions of Remark `rem:uniform`: (γ−1)(γ−2) < 2; the base and step forms, and the unified δ^(k+1)/2 < 1/(γ−1) (hypothesis (b) of Lemma `lemma:whaloweight`) and δ^(k+1)/2 < δ/(1+δ) = 1 − 1/(γ−1) (hypothesis (c), with the identity); the R'_k exponent comparison | ✓ |
 | `MainClique.lean` | Theorem `thm:mainclique`, leading order (idealized S = ((γ−1)/(γ−2))·n): the boundary identity w_max²·i^(2/(1−γ)) = S at i = ((γ−2)/(γ−1))^((γ−1)/2) n^((3−γ)/2), plus both monotonicity directions (condition holds below, fails above); Remark `rem:imax-sharp` (floor identity, the ⌊x⌋+1 iff-criterion, the f ≥ 1/2 sufficiency) | ✓ |
 | `CLBasics.lean` | Remark (min clamp superfluous under admissibility); Theorem `thm:chungluloop` (expected degree = wᵢ; expected degree sum = S; E[2m] = S + (∑wᵢ²)/S via 2∑_{i≤j} = ordered double sum + diagonal); loop-free variant (expected degree wᵢ(1−wᵢ/S), bounds S−n ≤ E[2m] ≤ S) | ✓ |
 | `GammaIntegral.lean` | Lemma `lemma:intGamma`: ∫₀^∞ t^(1−γ)(1−e^(−t)) dt = Γ(3−γ)/(γ−2), by the paper's integration by parts with both integrability checks | ✓ |

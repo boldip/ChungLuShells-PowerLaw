@@ -2,7 +2,7 @@
   The regime inequalities for γ ∈ (2,3) used in the martingale proof of
   Theorem `thm:main-shells`: the checks of the three theta-conditions of
   Remark `rem:uniform` (equivalently, of the hypothesis of Lemma
-  `lemma:whalo` and of hypotheses (a), (b), (d) of Lemma
+  `lemma:whalo` and of hypotheses (a), (b), (c) of Lemma
   `lemma:whaloweight`) in the base case and in the inductive step, and
   the estimate of the correction terms R'_k.
 -/
@@ -36,9 +36,9 @@ theorem step_hyp_b {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) (k : ℕ) :
   calc (γ - 2) ^ (k + 2) / 2 ≤ (γ - 2) ^ 2 / 2 := by linarith
     _ < 1 / (γ - 1) := h2'
 
-/-- Inductive-step hypothesis (d): `1 - δ^(k+2)/2 > 1/(γ-1)` for all
+/-- Inductive-step hypothesis (c): `1 - δ^(k+2)/2 > 1/(γ-1)` for all
 `k ≥ 0`, where `δ = γ-2`. -/
-theorem step_hyp_d {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) (k : ℕ) :
+theorem step_hyp_c {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) (k : ℕ) :
     1 / (γ - 1) < 1 - (γ - 2) ^ (k + 2) / 2 := by
   have hδ0 : (0:ℝ) < γ - 2 := by linarith
   have hδ1 : γ - 2 < 1 := by linarith
@@ -49,9 +49,9 @@ theorem step_hyp_d {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) (k : ℕ) :
     nlinarith
   linarith
 
-/-- Base-case hypothesis (d): `1/(γ-1) < (4-γ)/2` for `γ ∈ (2,3)`, i.e.
+/-- Base-case hypothesis (c): `1/(γ-1) < (4-γ)/2` for `γ ∈ (2,3)`, i.e.
 `d_max = n^(1/(γ-1)) = o(W_0) = o(n^((4-γ)/2))`. -/
-theorem base_hyp_d {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) :
+theorem base_hyp_c {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) :
     1 / (γ - 1) < (4 - γ) / 2 := by
   rw [div_lt_div_iff₀ (by linarith : (0:ℝ) < γ - 1) (by norm_num)]
   nlinarith
@@ -59,10 +59,10 @@ theorem base_hyp_d {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) :
 /-- The exponent comparison behind the correction-term estimate
 `R'_k ≤ |B(k-1)| = o(w̄_k)`: `(3-γ)/2 < (4-γ)/2`, i.e.
 `|C| = Θ(n^((3-γ)/2)) = o(w̄_0) = o(n^((4-γ)/2))`. -/
-theorem base_hyp_c {γ : ℝ} : (3 - γ) / 2 < (4 - γ) / 2 := by linarith
+theorem base_corr_exponent {γ : ℝ} : (3 - γ) / 2 < (4 - γ) / 2 := by linarith
 
-/-- The unified form of the second theta-condition check (bullet (b) of
-Part 3 of the martingale proof): `δ^(k+1)/2 < 1/(γ-1)` for all `k ≥ 0`,
+/-- The unified form of the second theta-condition check (second bullet of
+Part 3 of the martingale proof, hypothesis (b)): `δ^(k+1)/2 < 1/(γ-1)` for all `k ≥ 0`,
 covering the base case `δ/2` (`k = 0`) and the inductive cases at once. -/
 theorem hyp_b_all {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) (k : ℕ) :
     (γ - 2) ^ (k + 1) / 2 < 1 / (γ - 1) := by
@@ -75,7 +75,8 @@ theorem hyp_b_all {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) (k : ℕ) :
         rw [pow_one] at hpow; linarith
     _ < 1 / (γ - 1) := hbase
 
-/-- The identity used in bullet (d) of Part 3 of the martingale proof:
+/-- The identity used in the third bullet of Part 3 of the martingale
+proof (hypothesis (c)):
 `δ/(1+δ) = 1 - 1/(γ-1)` for `δ = γ-2`. -/
 theorem delta_ratio_eq {γ : ℝ} (h2 : 2 < γ) :
     (γ - 2) / (1 + (γ - 2)) = 1 - 1 / (γ - 1) := by
@@ -84,10 +85,10 @@ theorem delta_ratio_eq {γ : ℝ} (h2 : 2 < γ) :
   field_simp
   ring
 
-/-- Bullet (d) of Part 3 of the martingale proof, exactly as in the
-paper: `δ^(k+1)/2 < δ/(1+δ) = 1 - 1/(γ-1)` for all `k ≥ 0`, "indeed
+/-- The third bullet of Part 3 of the martingale proof (hypothesis (c)
+of Lemma `lemma:whaloweight`), exactly as in the paper: `δ^(k+1)/2 < δ/(1+δ) = 1 - 1/(γ-1)` for all `k ≥ 0`, "indeed
 `δ^(k+1) ≤ δ`, and `δ/2 < δ/(1+δ)` since `δ < 1`". -/
-theorem hyp_d_all {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) (k : ℕ) :
+theorem hyp_c_all {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) (k : ℕ) :
     (γ - 2) ^ (k + 1) / 2 < 1 - 1 / (γ - 1) := by
   have hδ0 : (0:ℝ) < γ - 2 := by linarith
   have hδ1 : γ - 2 < 1 := by linarith

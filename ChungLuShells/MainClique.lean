@@ -11,8 +11,10 @@
   `((γ-1)/(γ-2)) n`, its asymptotic value, for which
   `x_n = ((γ-2)/(γ-1))^((γ-1)/2) · n^((3-γ)/2)`.  The true `S` is
   smaller by `Θ(w_max)` (inequality `eqn:S-sharp` of the paper), which
-  multiplies `x_n` by `1 + Θ(n^(-(γ-2)/(γ-1)))`; this is why the
-  theorem states the closed form only up to that factor, and why the
+  multiplies `x_n` by `1 + Θ(n^(-(γ-2)/(γ-1)))`, and taking the integer
+  part adds a relative error `Θ(n^(-(3-γ)/2))`; this is why the theorem
+  states the closed form only up to the factor
+  `1 + O(n^(-min((γ-2)/(γ-1), (3-γ)/2)))`, and why the
   floor of the idealized value is not `|C̄_n|` when `γ < 1+√2`.  The
   sum-to-integral comparison giving `eqn:S-sharp` is not formalized.
 

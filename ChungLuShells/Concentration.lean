@@ -4,7 +4,7 @@
   `paper-martingale.tex`):
 
   * the exponent `β_k = 1 - δ^(k+2)/2 - 1/(γ-1)` of the one-step
-    Bernstein/Chernoff bound is positive (hypothesis (d) in disguise);
+    Bernstein/Chernoff bound is positive (hypothesis (c) of Lemma `lemma:whaloweight` in disguise);
   * one exploration step has conditional variance at most `d_max`
     times its conditional mean (stated as the underlying deterministic
     inequality on sums of `w_v² q_v (1-q_v)`);
@@ -28,7 +28,7 @@ This is the inequality that makes the conditional Chernoff bound
 `exp(-ε² w̄_{k+1}/(6 d_max))` superpolynomially small. -/
 theorem bernstein_exponent_pos {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) (k : ℕ) :
     0 < 1 - (γ - 2) ^ (k + 2) / 2 - 1 / (γ - 1) := by
-  have h := step_hyp_d h2 h3 k
+  have h := step_hyp_c h2 h3 k
   linarith
 
 /-- One exploration step has conditional variance at most `b` times its
