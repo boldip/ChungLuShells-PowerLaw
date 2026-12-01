@@ -1,0 +1,21 @@
+uk-2014-tpd (symmetrized): n=1766010 m=15283718 N=1766010 gamma=2.12 (xmin=55) clique=38 degree-1=21.9% MF coverage=89.0%
+    shells (fraction): V(1) 0.149, V(2) 0.682, V(3) 0.158, V(4) 0.010
+    mean-field shells (fraction): V(1) 0.138, V(2) 0.686, V(3) 0.065, V(4) 0.001
+    sample of 4000 vertices of the component; harmonic centrality mean 456924 sd 55299
+    shells (greedy clique)                        eta^2=0.715 (5 groups)
+    layers from the top-degree vertex             eta^2=0.675 (5 groups)
+    layers from the 38 top-degree vertices        eta^2=0.711 (5 groups)
+    degree, eq.-freq. bins                        eta^2=0.429 (4 groups)
+    largest neighbour degree, eq.-freq. bins      eta^2=0.744 (5 groups)
+    2-hop reach, eq.-freq. bins                   eta^2=0.788 (5 groups)
+    2-hop reach, groups of the shell sizes        eta^2=0.663 (5 groups)
+    layers from a random vertex                   eta^2 mean=0.618 min=0.454 max=0.692
+    layers from 38 random vertices                eta^2 mean=0.587 min=0.521 max=0.635
+    linear fit on log 2-hop reach R^2=0.839; with shell dummies R^2=0.904
+    modes of the distribution: [437196]
+    V(1): 634 sampled vertices, mean 538681 sd 26044
+    V(2): 2693 sampled vertices, mean 457666 sd 31771
+    V(3): 628 sampled vertices, mean 381536 sd 22705
+    V(4): 43 sampled vertices, mean 315052 sd 15450
+    rooted prediction: giant 0.890 (actual 1.000); harmonic 444250 sd 45789; KS against the sample 0.116
+EXIT 0

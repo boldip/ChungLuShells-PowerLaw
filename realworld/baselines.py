@@ -58,6 +58,21 @@ def two_hop(A, chunk=200):
         return np.concatenate(pool.map(_reach, parts, chunksize=1))
 
 
+def sizebins(y, sizes):
+    """Groups of the given sizes, assigned by decreasing y (the first, smallest group,
+    like the clique V(0), gets the largest values)."""
+    order = np.argsort(-y, kind="stable")
+    g = np.empty(len(y), dtype=int)
+    g[order] = np.repeat(np.arange(len(sizes)), sizes)
+    return g
+
+
+def r2(x, cols):
+    X = np.column_stack([np.ones(len(x))] + list(cols))
+    beta = np.linalg.lstsq(X, x, rcond=None)[0]
+    return 1 - ((x - X @ beta) ** 2).sum() / ((x - x.mean()) ** 2).sum()
+
+
 def eta2(x, g):
     """Correlation ratio of x on the grouping g."""
     _, inv, cnt = np.unique(g, return_inverse=True, return_counts=True)
@@ -121,6 +136,11 @@ def analyze(name, rng):
     print(f"    {'2-hop reach, ' + str(big) + ' eq.-freq. bins':40s} eta^2={eta2(x, r3):.3f} ({big} = number of shells with at least 1% of the vertices)")
     print(f"    {'2-hop reach, 10 eq.-freq. bins':40s} eta^2={eta2(x, r10):.3f}; with the shells {rj:.3f}: shells add {rj - eta2(x, r10):+.3f} "
           f"to the 2-hop reach, the 2-hop reach adds {rj - rows[0][1]:+.3f} to the shells")
+    sizes = np.bincount(np.unique(s, return_inverse=True)[1])
+    print(f"    {'2-hop reach, groups of the shell sizes':40s} eta^2={eta2(x, sizebins(reach, sizes)):.3f} (shells {rows[0][1]:.3f})")
+    dummies = [(s == j).astype(float) for j in np.unique(s)[1:]]
+    print(f"    linear fit on log(2-hop reach) R^2={r2(x, [np.log(reach)]):.3f}; "
+          f"with shell indicators R^2={r2(x, [np.log(reach)] + dummies):.3f}")
     print("    correlation of harmonic centrality with log(2-hop reach) within " +
           ", ".join(f"V({k}): {c:.3f}" for k, c in within.items()))
     print(f"    {'shells x log2-degree bins':40s} eta^2={joint:.3f}: shells add {joint - rows[-1][1]:+.3f} "

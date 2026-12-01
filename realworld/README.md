@@ -17,8 +17,9 @@ predicts from the degree sequence alone.
 | `harmonic/NAME.tsv` | Its output: one line `identifier<TAB>harmonic` per vertex |
 | `shells.py` | Greedy clique, shells, mean-field prediction, lower bound, table and figure of the paper |
 | `robustness.py` | Robustness checks of the AS graph: without Hurricane Electric, CAIDA serial-2 data, degree-preserving rewirings (fixed seed) |
-| `baselines.py` | Baselines for eta^2: shells against the degree, the k-core index, the access to hubs (largest neighbour degree, 2-hop reach), layers from the top-degree vertices and from random seeds (fixed seed per graph) |
+| `baselines.py` | Baselines for eta^2: shells against the degree, the k-core index, the access to hubs (largest neighbour degree, 2-hop reach, also in groups of exactly the shell sizes), layers from the top-degree vertices and from random seeds (fixed seed per graph); R^2 of the linear fit of harmonic centrality on log 2-hop reach, without and with the shells |
 | `extras.py` | The other numbers quoted in the text: degree-one and isolated fractions, top-tier carriers in the greedy clique, shells and distance from the top vertex, the two modes of V(1) in 2026 |
+| `webdomain.py` | The web graph of the paper (symmetrized `uk-2014-tpd`): shells, mean-field shells, eta^2 of the shells and of the baselines on a sample of 4000 vertices with exact harmonic centrality, the fit on log 2-hop reach, the rooted exploration; saves the sample in `output/webdomain-sample.tsv` |
 | `rooted.py` | The rooted exploration of the paper (from `../simulations`) run on the real graphs, against the exact harmonic centralities |
 | `SHA256SUMS` | Checksums of the raw files used in the paper (verified by `fetch.sh`) |
 | `output/` | The outputs of the commands below, as used in the paper |
@@ -42,7 +43,22 @@ PROCESSES=8 ./robustness.py                                       # Robustness t
 ./baselines.py                                                    # Baselines for eta^2 (about an hour)
 ./rooted.py                                                       # Rooted exploration on the real graphs (minutes)
 ./extras.py                                                       # Other numbers quoted in the text (minutes)
+PROCESSES=8 ./webdomain.py                                        # The web graph (needs raw/uk-2014-tpd.arcs, see below; about half an hour)
 ```
+
+The web graph is not downloaded by `fetch.sh`. Download the BVGraph
+`uk-2014-tpd` in its symmetrized, loop-free version
+(`uk-2014-tpd-nat-sym-nl`: `.graph`, `.properties` and `.offsets` files)
+from the Laboratory for Web Algorithmics, <https://law.di.unimi.it/datasets.php>,
+and export it as an arc list with the WebGraph tools
+(<https://webgraph.di.unimi.it/>):
+
+```
+java -Xmx16g -cp "webgraph-jars/*" it.unimi.dsi.webgraph.ArcListASCIIGraph \
+    -g BVGraph uk-2014-tpd-nat-sym-nl raw/uk-2014-tpd.arcs
+```
+
+The arc list (about 400 MB) is not part of the repository.
 
 For each shell the script prints the mean-field and actual sizes (as
 fractions of the connected component of the seed), the lower bound of
