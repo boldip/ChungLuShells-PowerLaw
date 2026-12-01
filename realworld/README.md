@@ -18,6 +18,7 @@ predicts from the degree sequence alone.
 | `shells.py` | Greedy clique, shells, mean-field prediction, lower bound, table and figure of the paper |
 | `robustness.py` | Robustness checks of the AS graph: without Hurricane Electric, CAIDA serial-2 data, degree-preserving rewirings (fixed seed) |
 | `baselines.py` | Baselines for eta^2: shells against the degree, the k-core index, the access to hubs (largest neighbour degree, 2-hop reach), layers from the top-degree vertices and from random seeds (fixed seed per graph) |
+| `extras.py` | The other numbers quoted in the text: degree-one and isolated fractions, top-tier carriers in the greedy clique, shells and distance from the top vertex, the two modes of V(1) in 2026 |
 | `rooted.py` | The rooted exploration of the paper (from `../simulations`) run on the real graphs, against the exact harmonic centralities |
 | `SHA256SUMS` | Checksums of the raw files used in the paper (verified by `fetch.sh`) |
 | `output/` | The outputs of the commands below, as used in the paper |
@@ -28,7 +29,7 @@ dataset and the AS numbers, respectively.
 
 ## Reproducing the paper
 
-Python 3 with `numpy`, `scipy`, `pandas` and `matplotlib` is needed.
+Python 3 with `numpy`, `scipy`, `pandas`, `networkx` and `matplotlib` is needed.
 
 ```
 ./fetch.sh
@@ -40,6 +41,7 @@ Python 3 with `numpy`, `scipy`, `pandas` and `matplotlib` is needed.
 PROCESSES=8 ./robustness.py                                       # Robustness table (a few minutes; PROCESSES limits memory)
 ./baselines.py                                                    # Baselines for eta^2 (about an hour)
 ./rooted.py                                                       # Rooted exploration on the real graphs (minutes)
+./extras.py                                                       # Other numbers quoted in the text (minutes)
 ```
 
 For each shell the script prints the mean-field and actual sizes (as

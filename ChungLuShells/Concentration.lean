@@ -1,6 +1,6 @@
 /-
   Numeric and elementary ingredients of the martingale proof of
-  Theorem `thm:main-shells` (the concentration argument of
+  Theorem `thm:main-shells-martingale` (the concentration argument of
   `paper-martingale.tex`):
 
   * the exponent `β_k = 1 - δ^(k+2)/2 - 1/(γ-1)` of the one-step

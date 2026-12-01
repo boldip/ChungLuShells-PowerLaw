@@ -4,9 +4,9 @@
   This module verifies the closed-form exponent computations used in:
   * Lemma `lemma:W` (weight of the central clique) — exponent of n and
     constant;
-  * Theorem `thm:main-shells` — the recursions for the exponents of
+  * Theorem `thm:main-shells-martingale` — the recursions for the exponents of
     Γ(3-γ) and of S, and their closed forms;
-  * Corollary `lemma:main-shells-growth` — the growth exponent of the
+  * Corollary `cor:main-shells-growth` — the growth exponent of the
     shell-size ratio.
 -/
 import Mathlib
@@ -42,7 +42,7 @@ theorem lemmaW_constant {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) :
     _ = ((γ - 1) / (γ - 2)) ^ (-((γ - 2) / 2) + 1) := (Real.rpow_add hx _ _).symm
     _ = ((γ - 1) / (γ - 2)) ^ ((4 - γ) / 2) := by congr 1; ring
 
-/-! ### Theorem `thm:main-shells`: the exponent recursions
+/-! ### Theorem `thm:main-shells-martingale`: the exponent recursions
 
 The proof of the theorem shows `E[W_{k+1}] ∼ Γ(3-γ) S^{3-γ} W_k^{γ-2}`;
 writing `W_k = Γ(3-γ)^{a k} S^{b k}` (with `δ = γ-2`) this gives the
@@ -60,7 +60,7 @@ noncomputable def sExp (δ : ℝ) : ℕ → ℝ
   | 0 => 1 - δ / 2
   | k + 1 => (1 - δ) + δ * sExp δ k
 
-/-- Closed form for the exponent of `Γ(3-γ)` in Theorem `thm:main-shells`:
+/-- Closed form for the exponent of `Γ(3-γ)` in Theorem `thm:main-shells-martingale`:
 `a k = (1 - δ^k)/(1 - δ)`. -/
 theorem gammaExp_closed {δ : ℝ} (h : δ ≠ 1) (k : ℕ) :
     gammaExp δ k = (1 - δ ^ k) / (1 - δ) := by
@@ -72,7 +72,7 @@ theorem gammaExp_closed {δ : ℝ} (h : δ ≠ 1) (k : ℕ) :
       field_simp
       ring
 
-/-- Closed form for the exponent of `S` in Theorem `thm:main-shells`:
+/-- Closed form for the exponent of `S` in Theorem `thm:main-shells-martingale`:
 `b k = 1 - δ^(k+1)/2`. -/
 theorem sExp_closed (δ : ℝ) (k : ℕ) :
     sExp δ k = 1 - δ ^ (k + 1) / 2 := by
@@ -97,7 +97,7 @@ theorem sExp_step (γ : ℝ) (k : ℕ) :
       = 1 - (γ - 2) ^ (k + 2) / 2 := by
   ring
 
-/-! ### Corollary `lemma:main-shells-growth` -/
+/-! ### Corollary `cor:main-shells-growth` -/
 
 /-- The growth exponent of the shell-size ratio
 `E|V(k+1)|/E|V(k)| = Θ(n^(δ^k(1-δ)/2))` for `k ≥ 1`: the difference of

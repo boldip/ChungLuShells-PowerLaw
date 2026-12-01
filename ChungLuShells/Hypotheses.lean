@@ -1,7 +1,7 @@
 /-
   The regime inequalities for γ ∈ (2,3) used in the martingale proof of
-  Theorem `thm:main-shells`: the checks of the three theta-conditions of
-  Lemma `rem:uniform` (equivalently, of the hypothesis of Lemma
+  Theorem `thm:main-shells-martingale`: the checks of the three theta-conditions of
+  Lemma `lemma:uniform` (equivalently, of the hypothesis of Lemma
   `lemma:whalo` and of hypotheses (a), (b), (c) of Lemma
   `lemma:whaloweight`) in the base case and in the inductive step, and
   the estimate of the correction terms R'_k.

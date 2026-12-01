@@ -63,10 +63,10 @@ machine-checked.
 ### 2. The closed-form algebra inside the asymptotic proofs
 
 - The exponent computation and the multiplicative constant of Lemma
-  `lemma:W`, the exponent recursions of Theorem `thm:main-shells`
+  `lemma:W`, the exponent recursions of Theorem `thm:main-shells-martingale`
   together with their closed forms (1−δᵏ)/(1−δ) and 1 − δ^(k+1)/2, and
   the growth exponent δᵏ(1−δ)/2 > 0 behind Corollary
-  `lemma:main-shells-growth` are verified in `Exponents.lean`.
+  `cor:main-shells-growth` are verified in `Exponents.lean`.
 - The regime inequalities used to check the three conditions of
   `eqn:theta-conditions` in Part 3 of the martingale proof — in
   particular (γ−1)(γ−2) < 2 on (2,3), δ^(k+1)/2 < 1/(γ−1) for all
@@ -86,7 +86,7 @@ machine-checked.
   argument, are verified in `CentralHalo.lean`.
 - The new ingredients of the growing-horizon Theorem
   `thm:main-shells-uniform` — the rate constants of Lemma
-  `rem:uniform`, the horizon bound of point (U1), the comparison of
+  `lemma:uniform`, the horizon bound of point (U1), the comparison of
   point (U4), the admissibility of ε̂ = 1/(8K²) — are verified in
   `UniformShells.lean`.
 
@@ -110,16 +110,16 @@ themselves live on paper, or in the cited references.
 
 | Lean file | Paper result | Status |
 |---|---|---|
-| `Exponents.lean` | Lemma `lemma:W` (exponent of *n*, multiplicative constant); Theorem `thm:main-shells` (exponent recursions for Γ(3−γ) and S + closed forms + in-proof steps); Corollary `lemma:main-shells-growth` (growth exponent δᵏ(1−δ)/2 > 0) | ✓ |
-| `Hypotheses.lean` | The regime inequalities behind the three theta-conditions of Lemma `rem:uniform`: (γ−1)(γ−2) < 2; the base and step forms, and the unified δ^(k+1)/2 < 1/(γ−1) (hypothesis (b) of Lemma `lemma:whaloweight`) and δ^(k+1)/2 < δ/(1+δ) = 1 − 1/(γ−1) (hypothesis (c), with the identity); the R'_k exponent comparison | ✓ |
+| `Exponents.lean` | Lemma `lemma:W` (exponent of *n*, multiplicative constant); Theorem `thm:main-shells-martingale` (exponent recursions for Γ(3−γ) and S + closed forms + in-proof steps); Corollary `cor:main-shells-growth` (growth exponent δᵏ(1−δ)/2 > 0) | ✓ |
+| `Hypotheses.lean` | The regime inequalities behind the three theta-conditions of Lemma `lemma:uniform`: (γ−1)(γ−2) < 2; the base and step forms, and the unified δ^(k+1)/2 < 1/(γ−1) (hypothesis (b) of Lemma `lemma:whaloweight`) and δ^(k+1)/2 < δ/(1+δ) = 1 − 1/(γ−1) (hypothesis (c), with the identity); the R'_k exponent comparison | ✓ |
 | `MainClique.lean` | Theorem `thm:mainclique`, leading order (idealized S = ((γ−1)/(γ−2))·n): the boundary identity w_max²·i^(2/(1−γ)) = S at i = ((γ−2)/(γ−1))^((γ−1)/2) n^((3−γ)/2), plus both monotonicity directions (condition holds below, fails above); Remark `rem:imax-sharp` (floor identity, the ⌊x⌋+1 iff-criterion, the f ≥ 1/2 sufficiency) | ✓ |
 | `CLBasics.lean` | Remark (min clamp superfluous under admissibility); Theorem `thm:chungluloop` (expected degree = wᵢ; expected degree sum = S; E[2m] = S + (∑wᵢ²)/S via 2∑_{i≤j} = ordered double sum + diagonal); loop-free variant (expected degree wᵢ(1−wᵢ/S), bounds S−n ≤ E[2m] ≤ S) | ✓ |
 | `GammaIntegral.lean` | Lemma `lemma:intGamma`: ∫₀^∞ t^(1−γ)(1−e^(−t)) dt = Γ(3−γ)/(γ−2), by the paper's integration by parts with both integrability checks | ✓ |
 | `Sandwich.lean` | The ingredients of the sandwich proofs: 1−p ≤ e^(−p); the waste function g with 0 ≤ g ≤ x and g ≤ x²/2 (via e^(−x) ≤ 1−x+x²/2); g ≤ h = min(x, x²/2), h nondecreasing; the Step-5 integrals ∫₁^T y^(2−γ) ≤ T^(3−γ)/(3−γ) and ∫_T^∞ y^(1−γ) = T^(2−γ)/(γ−2); the C_γ algebra and S(W/S)^(γ−1) = W(W/S)^(γ−2); log(1−p) ≥ −p−p² on [0,1/2] (via ψ and ψ′ = p(1−2p)/(1−p)); 1−e^(−ε) ≤ min(1,ε) | ✓ |
 | `Harmonic.lean` | Theorem `thm:harmonic-centrality`: hierarchical-path distance bound d(v,u) ≤ k+i+1 and the lower bound Σᵢ \|V(i)\|/(k+i+1) − 1/(2k+1) ≤ harm(v), in both vertex-sum and shell-sum form; the shell-Lipschitz bound idx(u) ≤ d(u,v) + idx(v) (`eqn:shell-lipschitz`, used in the proof of Theorem `thm:harmonic-centrality-expected`) | ✓ |
-| `Concentration.lean` | Ingredients of the martingale proof of Theorem `thm:main-shells`: positivity of the Chernoff exponent β_k = 1 − δ^(k+2)/2 − 1/(γ−1); the one-step variance bound Σ wᵢ²qᵢ(1−qᵢ) ≤ b·Σ wᵢqᵢ; the contraction \|x^δ − 1\| ≤ \|x − 1\|; the Part-3 constants (bias ε_k+(2+ε_k)ε̂ < 1/2, error chain closes at ε_k+4ε̂ = ε_{k+1}) | ✓ |
+| `Concentration.lean` | Ingredients of the martingale proof of Theorem `thm:main-shells-martingale`: positivity of the Chernoff exponent β_k = 1 − δ^(k+2)/2 − 1/(γ−1); the one-step variance bound Σ wᵢ²qᵢ(1−qᵢ) ≤ b·Σ wᵢqᵢ; the contraction \|x^δ − 1\| ≤ \|x − 1\|; the Part-3 constants (bias ε_k+(2+ε_k)ε̂ < 1/2, error chain closes at ε_k+4ε̂ = ε_{k+1}) | ✓ |
 | `CentralHalo.lean` | Exponent identities of the central-clique halo section (`sec:halocentralclique`): the Chebyshev exponents 1 − (γ−2)²/2 − (5−γ)/4 = (3−γ)(2γ−3)/4 > 0 (size LLN) and (3−γ)(2γ²−9γ+11)/(4(γ−1)) > 0 (weight LLN; the quadratic has negative discriminant, proved by completing the square); the variance/mean exponent −(3−γ)(γ²−2γ+2)/(2(γ−1)) < 0 for the certified-halo weight; the tail-sum exponent identity 2/(γ−1) + (3−γ)(1 − 2/(γ−1)) = 1 + (3−γ)(γ−2)/(γ−1) for ∑_{i>h_n} wᵢ² | ✓ |
-| `UniformShells.lean` | Ingredients of the growing-horizon Theorem `thm:main-shells-uniform` and of the rate in Lemma `rem:uniform`: a = min(3−γ, (γ−2)/2) > 0 bounds all four occurring powers, with the collapse θ^p ≤ θ^a; b = (γ−2)/(γ−1) ∈ (0,1); the accuracy ε̂ = 1/(8K²) is Part-3 admissible with 4K·ε̂ = 1/(2K); the horizon bound δ^(K+1) ≥ δ·y^(−c) whenever K ≤ c·log y/log(1/δ) (point (U1), with y in the role of log n); δ(1−δ)/2 ≤ 1/8 < 1/(γ−1) (point (U4)); the uniform λ-factor bound \|λ^(δᵏ) − 1\| ≤ \|λ − 1\| (point (U1), via the contraction of `Concentration.lean`) | ✓ |
+| `UniformShells.lean` | Ingredients of the growing-horizon Theorem `thm:main-shells-uniform` and of the rate in Lemma `lemma:uniform`: a = min(3−γ, (γ−2)/2) > 0 bounds all four occurring powers, with the collapse θ^p ≤ θ^a; b = (γ−2)/(γ−1) ∈ (0,1); the accuracy ε̂ = 1/(8K²) is Part-3 admissible with 4K·ε̂ = 1/(2K); the horizon bound δ^(K+1) ≥ δ·y^(−c) whenever K ≤ c·log y/log(1/δ) (point (U1), with y in the role of log n); δ(1−δ)/2 ≤ 1/8 < 1/(γ−1) (point (U4)); the uniform λ-factor bound \|λ^(δᵏ) − 1\| ≤ \|λ − 1\| (point (U1), via the contraction of `Concentration.lean`) | ✓ |
 
 Statements are kept as close to the paper as Lean allows; where Lean
 forces an extra hypothesis or a sharper formulation, this is recorded

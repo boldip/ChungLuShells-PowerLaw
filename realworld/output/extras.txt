@@ -1,0 +1,13 @@
+twitch: degree one 0.024, isolated in Chung-Lu 0.014
+    eta^2: shells 0.576, layers from the top vertex 0.420, both 0.627
+as-2004: degree one 0.322, isolated in Chung-Lu 0.182, tier-1 in the greedy clique 10/11
+    eta^2: shells 0.801, layers from the top vertex 0.746, both 0.870
+as-2008: degree one 0.336, isolated in Chung-Lu 0.183, tier-1 in the greedy clique 15/15
+as-2012: degree one 0.352, isolated in Chung-Lu 0.186, tier-1 in the greedy clique 17/17
+as-2016: degree one 0.349, isolated in Chung-Lu 0.181, tier-1 in the greedy clique 17/17
+as-2020: degree one 0.360, isolated in Chung-Lu 0.181, tier-1 in the greedy clique 1/19
+as-2026: degree one 0.367, isolated in Chung-Lu 0.179, tier-1 in the greedy clique 0/19
+    eta^2: shells 0.676, layers from the top vertex 0.641, both 0.759
+    V(1): 20094 vertices, modes [23393, 27719]
+    V(2): 51005 vertices, modes [21027, 21765, 25035]
+    V(1) adjacent to AS6939: 9707 vertices, mean 28090; not adjacent: 10387 vertices, mean 25037
