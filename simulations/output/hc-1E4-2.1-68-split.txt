@@ -1,0 +1,16 @@
+sample 0: giant=8279 clique=23 degree of vertex 1=2249 modes=[2612, 3106, 4632]
+    eta^2: shells 0.700, layers from vertex 1 0.762, shells with V(1) split 0.872
+sample 1: giant=8312 clique=23 degree of vertex 1=2227 modes=[2587, 3112, 4619]
+    eta^2: shells 0.707, layers from vertex 1 0.768, shells with V(1) split 0.871
+sample 2: giant=8353 clique=23 degree of vertex 1=2259 modes=[2604, 3128, 4674]
+    eta^2: shells 0.701, layers from vertex 1 0.762, shells with V(1) split 0.869
+sample 3: giant=8344 clique=23 degree of vertex 1=2209 modes=[2627, 3112, 4679]
+    eta^2: shells 0.697, layers from vertex 1 0.755, shells with V(1) split 0.860
+sample 4: giant=8399 clique=23 degree of vertex 1=2278 modes=[2596, 3144, 4698]
+    eta^2: shells 0.700, layers from vertex 1 0.764, shells with V(1) split 0.869
+pooled over 5 samples:
+    $V(0)$                                 0.3% mean   4099.4 sd  308.3
+    $V(1)$, adjacent to vertex 1          26.7% mean   3212.3 sd  145.1
+    $V(1)$, not adjacent to vertex 1      33.6% mean   2794.1 sd  120.5
+    $V(2)$                                36.1% mean   2398.0 sd  159.8
+    $V(3)$ and beyond                      3.3% mean   1851.9 sd  123.0

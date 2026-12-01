@@ -1,0 +1,30 @@
+/home/boldi/gitlab/Lavori/ChungLuShells-PowerLaw/simulations/chung_lu_rooted.py:588: UserWarning: color is redundantly defined by the 'color' keyword argument and the fmt string "k--" (-> color='k'). The keyword argument will take precedence.
+  plot_ax.plot(x, y, 'k--', color=MF_COLOR, label="Mean field")
+n                                       = 10000
+gamma                                   = 2.1
+alpha                                   = 11000.0
+delta                                   = 0.10000000000000009
+dmax                                    = 4328.761281083057
+w                                       = [4328.761281083057, 2305.1543153651137, 1594.472528759875, 1227.542031681846, 1002.1583738168333, 849.0893795562549, 738.0617368593485, 653.6913513778893, 587.314125193297, 533.6699231206309, '...']
+S_asymp                                 = 109999.99999999991
+S_exact                                 = 64853.927763060354
+shell_sizes (asymptotic)                = [16.87462083299284, 9983.125379167008]
+shell_sizes (mean field)                = [23, 5023.382786025481, 3027.04933387943, 257.66904081058897, 16.37599632459507, 1.0168127313623403]
+harmonic_centrality (rooted prediction, giant component)= mean 2737.92 ± 389.40 | q05 2066.2  q25 2478.1  median 2708.9  q75 3098.2  q95 3327.7  (N=8412)
+giant component fraction (rooted prediction)= 0.841
+rooted prediction time                  = 1.55s for 10000 roots
+Sampling 5 graphs...
+shell_sizes (sampled)                   = ['23.00 ± 0.00', '5025.80 ± 46.13', '3012.00 ± 50.61', '260.60 ± 6.35', '15.20 ± 5.17', '0.80 ± 1.30']
+harmonic_centrality (MF estimation)     = [(3611.569765895344, 0.0027549879155784585), (2497.1316619895247, 0.6017112552532631), (1914.3335997218123, 0.36258627542163707), (1553.9046212242238, 0.030864134506602837), (1308.3959499848502, 0.0019615509556442034), (1130.200542934508, 0.00012179594727432926)]
+harmonic_centrality (sampled)           = ['(4099.36 ± 309.69, 0.00)', '(2979.03 ± 246.08, 0.60)', '(2397.97 ± 159.83, 0.36)', '(1872.21 ± 92.68, 0.03)', '(1531.12 ± 55.94, 0.00)', '(1318.16 ± 16.57, 0.00)']
+harmonic_centrality (sampled, giant component)= mean 2734.81 ± 392.98 | q05 2061.6  q25 2469.5  median 2712.2  q75 3083.3  q95 3327.1  (N=41687)
+giant component fraction (sampled)      = 0.834
+KS distance (rooted prediction vs sampled)= 0.047
+Plot saved to hc-1E4-2.1-68-rooted.png
+Timings (MC entries are summed over all sampled graphs):
+  asymptotic shell sizes                          0.00 s
+  mean-field shell sizes                          0.01 s
+  rooted prediction                               1.55 s
+  MC: graph generation                            0.70 s   (0.14 s per graph)
+  MC: shells (BFS from clique)                    0.15 s   (0.03 s per graph)
+  MC: harmonic centrality (all-pairs BFS)       378.26 s   (75.65 s per graph)

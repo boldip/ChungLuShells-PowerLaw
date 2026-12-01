@@ -27,8 +27,10 @@ machine-checked.
   w_max²·i^(2/(1−γ)) ≥ S then holds exactly for i up to
   ((γ−2)/(γ−1))^((γ−1)/2) · n^((3−γ)/2), with equality at the
   boundary), is verified in `MainClique.lean`. The true S is smaller
-  by Θ(w_max), so the paper states this closed form only up to a factor
-  1 + O(n^(−(γ−2)/(γ−1))); that sum-to-integral step is on paper. The
+  by Θ(w_max), and taking the integer part adds a relative error
+  Θ(n^(−(3−γ)/2)), so the paper states this closed form only up to a
+  factor 1 + O(n^(−min{(γ−2)/(γ−1), (3−γ)/2})); these steps are on
+  paper. The
   same file verifies Remark
   `rem:imax-sharp`: the identity
   (⌊x⌋+2)(⌊x⌋+1) − x² = ⌊x⌋(3−2f) + 2 − f² > 0, the equivalence
@@ -129,6 +131,17 @@ subsection "Two real-world networks" of the paper (shells and harmonic
 centrality in the Twitch Gamers graph and in six snapshots of the
 Internet AS graph, against the mean-field prediction). See its
 [README](realworld/README.md).
+
+## Synthetic experiments
+
+The directory [`simulations`](simulations), also independent of the Lean
+project, contains the Python code and the outputs of the synthetic
+experiments of the paper: the mean-field approximation of the main
+shells against Monte Carlo simulations and against the asymptotic
+estimates, and the distribution of harmonic centrality in Chung-Lu
+graphs, with the lower bound from the main shells and the rooted
+exploration. Its [README](simulations/README.md) maps every synthetic
+table and figure of the paper to the command that produces it.
 
 ## Building
 
