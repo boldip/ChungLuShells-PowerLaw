@@ -68,7 +68,7 @@ the symmetrized, loop-free graph of the paper, with 1 766 010
 vertices and 15 283 718 edges. The arc list (about 400 MB) is not part
 of the repository; the export above has 18 244 650 lines and SHA-256
 `db554cf93cbbba95953786be05360327c70fede4d56bf39a07602f0a21cd95bf`
-(produced with a WebGraph build of March 2015).
+(produced with a WebGraph build of March 2015; the arc-list format has never changed, so any version gives the same file).
 
 For each shell the script prints the mean-field and actual sizes (as
 fractions of the connected component of the seed), the lower bound of
