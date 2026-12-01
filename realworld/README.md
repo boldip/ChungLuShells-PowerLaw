@@ -66,8 +66,9 @@ java -Xmx16g -cp "webgraph-jars/*" it.unimi.dsi.webgraph.ArcListASCIIGraph \
 graph has 18.2 million arcs, 1.4 million of which are loops); the result is
 the symmetrized, loop-free graph of the paper, with 1 766 010
 vertices and 15 283 718 edges. The arc list (about 400 MB) is not part
-of the repository; its SHA-256 is
-`e20565bd75b6a276f5bcf9ef7b6d1d8d226f67fa005bae37cdeb2d5aea4cc428`.
+of the repository; the export above has 18 244 650 lines and SHA-256
+`db554cf93cbbba95953786be05360327c70fede4d56bf39a07602f0a21cd95bf`
+(produced with a WebGraph build of March 2015; the arc-list format has not changed since).
 
 For each shell the script prints the mean-field and actual sizes (as
 fractions of the connected component of the seed), the lower bound of
@@ -97,6 +98,9 @@ cores: a quarter of an hour on 24 of them).
   Evaluating Proximity Preserving and Structural Role-based Node
   Embeddings*, arXiv:2101.03091, as distributed by SNAP,
   <https://snap.stanford.edu/data/twitch_gamers.html>.
+- The graph of the top private domains of the 2014 crawl of the .uk web,
+  `uk-2014-tpd-nat`, distributed by the Laboratory for Web Algorithmics,
+  <https://law.di.unimi.it/webdata/uk-2014-tpd/> (see above for its export).
 
 The raw files are downloaded from their sources and are not
 redistributed here; their use is subject to the terms of the
