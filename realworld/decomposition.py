@@ -10,7 +10,8 @@
     share of the variance of harm carried by n_1 + n_2/2, the median share
     of harm(v) that they make up, and, on R, the fraction of variance
     explained by the shells, by the 2-hop reach in groups of the shell
-    sizes, and by the linear fit on log 2-hop reach.
+    sizes, and by the linear fit on log 2-hop reach, and the mean of R in
+    each shell.
 
     For the web graph the statistics are on the sample of webdomain.py
     (output/webdomain-sample.tsv), with the graph of raw/uk-2014-tpd.arcs.
@@ -40,6 +41,7 @@ def report(name, h, s, deg, reach):
     print(f"    on R (paths of length >= 3): shells eta^2={eta2(R, s):.3f}, "
           f"2-hop reach in groups of the shell sizes eta^2={eta2(R, sizebins(reach, sizes)):.3f}, "
           f"linear fit on log 2-hop reach R^2={r2(R, [lr]):.3f}")
+    print("    mean of R by shell: " + ", ".join(f"V({k}) {R[s == k].mean():.0f}" for k in np.unique(s) if (s == k).sum() >= 40))
     sys.stdout.flush()
 
 

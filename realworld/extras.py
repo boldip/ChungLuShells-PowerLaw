@@ -9,6 +9,8 @@
       the degrees of the graph as weights (computed exactly, as the mean
       over the vertices of prod_j (1 - min(w_i w_j / S, 1)), grouping the
       vertices by degree);
+    - for every graph, the number of vertices of degree at least sqrt(2m)
+      (the analogue of the certified clique) and their edge density;
     - for every AS snapshot, how many of CAIDA's top-tier carriers are in
       the greedy clique;
     - eta^2 of the shells, of the distance layers from the vertex of
@@ -77,6 +79,8 @@ def main():
         deg = np.asarray(A.sum(1)).ravel()
         C = greedy_clique(A, deg)
         line = f"{name}: degree one {(deg == 1).mean():.3f}, isolated in Chung-Lu {isolated_fraction(deg):.3f}"
+        T = np.flatnonzero(deg >= np.sqrt(deg.sum()))
+        line += f", degree >= sqrt(2m): {len(T)} vertices, density {A[T][:, T].nnz / (len(T) * (len(T) - 1)):.2f}"
         if name != "twitch":
             t1 = tier1(name)
             line += f", tier-1 in the greedy clique {np.isin(t1, ids[C]).sum()}/{len(t1)}"
@@ -91,6 +95,11 @@ def main():
             x, s = h[ball], d[ball]
             print(f"    eta^2: shells {eta2(x, s):.3f}, layers from the top vertex {eta2(x, dt):.3f}, "
                   f"both {eta2(x, s * 100 + dt):.3f}")
+            if name == "twitch":
+                print(f"    modes: all {modes(x)}, V(1) {modes(x[s == 1])}, V(2) {modes(x[s == 2])}")
+                for lo, hi in ((50000, 58000), (60000, 66000)):
+                    w = (x >= lo) & (x < hi)
+                    print(f"    harmonic in [{lo}, {hi}): V(1) {(s[w] == 1).mean():.2f}, V(2) {(s[w] == 2).mean():.2f}")
             if name == "as-2026":
                 adj = np.zeros(len(deg), dtype=bool)
                 adj[A.indices[A.indptr[top]:A.indptr[top + 1]]] = True

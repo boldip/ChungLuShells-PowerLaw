@@ -40,7 +40,7 @@ their numbers change as the paper is edited.
 
 | Paper | Command | Time |
 |---|---|---|
-| Tables `tab:mfvsmc` and `tab:mfvsasympt` (mean field vs Monte Carlo, vs asymptotics), one row per n | `for n in 10 100 1000; do ./chung_lu.py $n 2.5 --sample 100 --seed 42; done` | minutes |
+| Tables `tab:mfvsmc` and `tab:mfvsasympt` (mean field vs Monte Carlo, vs asymptotics), one row per n | `for n in 10 100 1000; do ./chung_lu.py $n 2.5 --sample 100 --seed 42 > output/mc-$n-2.5-42.txt; done`, then `./chung_lu.py 10000 2.5 --sample 20 --seed 42`, `./chung_lu.py 100000 2.5 --sample 10 --seed 42`, `./chung_lu.py 1000000 2.5 --sample 3 --seed 42` (outputs `output/mc-<n>-2.5-42.txt`) | about 15 minutes |
 | Table `tab:mfvsasympt-large` (mean field vs asymptotics, n up to 10^9), one row per n | `for e in 1 2 3 4 5 6 7 8 9; do ./chung_lu.py $((10**e)) 2.5 --seed 42; done` | n = 10^9 needs about 25 GB of memory and well over a quarter of an hour |
 | Figure `fig:harmonic-centrality-2.1` (top) and Table `tab:harmonic-centrality-2.1`, gamma = 2.1 | `./chung_lu_rooted.py 10000 2.1 --sample 5 --seed 68 --harmonic --plot output/hc-1E4-2.1-68-rooted.png --plot-mean-field --plot-rooted --rooted-bins 50 --sample-bins 50 --figsize 12 8 --dpi 120 > output/hc-1E4-2.1-68-rooted.txt` | about 7 minutes |
 | Figure `fig:harmonic-centrality-2.1` (bottom), gamma = 2.1 | `./shell_split.py 10000 2.1 68 5 output/hc-1E4-2.1-68-split.png > output/hc-1E4-2.1-68-split.txt` | about 7 minutes |

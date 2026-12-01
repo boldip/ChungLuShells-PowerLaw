@@ -31,7 +31,9 @@ dataset and the AS numbers, respectively.
 
 ## Reproducing the paper
 
-Python 3 with `numpy`, `scipy`, `pandas`, `networkx` and `matplotlib` is needed.
+Python 3 with `numpy`, `scipy`, `pandas`, `networkx` and `matplotlib` is needed
+(the outputs were produced with Python 3.15 and the versions pinned in
+`../requirements.txt`: `pip install -r ../requirements.txt`).
 
 ```
 ./fetch.sh
@@ -64,7 +66,8 @@ java -Xmx16g -cp "webgraph-jars/*" it.unimi.dsi.webgraph.ArcListASCIIGraph \
 graph has 18.2 million arcs, 1.4 million of which are loops); the result is
 the symmetrized, loop-free graph of the paper, with 1 766 010
 vertices and 15 283 718 edges. The arc list (about 400 MB) is not part
-of the repository.
+of the repository; its SHA-256 is
+`e20565bd75b6a276f5bcf9ef7b6d1d8d226f67fa005bae37cdeb2d5aea4cc428`.
 
 For each shell the script prints the mean-field and actual sizes (as
 fractions of the connected component of the seed), the lower bound of
