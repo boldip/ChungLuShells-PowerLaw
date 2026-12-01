@@ -1,6 +1,6 @@
 # Real-world networks
 
-Code and data behind the subsection "Two real-world networks" of the
+Code and data behind the section "Experiments on real-world networks" of the
 paper: the shells around the central clique, and the harmonic
 centrality of their vertices, in the Twitch Gamers social network and
 in six snapshots of the Internet graph at the level of autonomous
@@ -20,6 +20,7 @@ predicts from the degree sequence alone.
 | `baselines.py` | Baselines for eta^2: shells against the degree, the k-core index, the access to hubs (largest neighbour degree, 2-hop reach, also in groups of exactly the shell sizes), layers from the top-degree vertices and from random seeds (fixed seed per graph); R^2 of the linear fit of harmonic centrality on log 2-hop reach, without and with the shells |
 | `extras.py` | The other numbers quoted in the text: degree-one and isolated fractions, top-tier carriers in the greedy clique, shells and distance from the top vertex, the two modes of V(1) in 2026 |
 | `webdomain.py` | The web graph of the paper (symmetrized `uk-2014-tpd`): shells, mean-field shells, eta^2 of the shells and of the baselines on a sample of 4000 vertices with exact harmonic centrality, the fit on log 2-hop reach, the rooted exploration; saves the sample in `output/webdomain-sample.tsv` |
+| `decomposition.py` | Harmonic centrality split into its first two terms (degree and 2-hop reach) and the paths of length at least 3; eta^2 of the shells and of the 2-hop reach on the latter (all graphs, and the web-graph sample) |
 | `rooted.py` | The rooted exploration of the paper (from `../simulations`) run on the real graphs, against the exact harmonic centralities |
 | `SHA256SUMS` | Checksums of the raw files used in the paper (verified by `fetch.sh`) |
 | `output/` | The outputs of the commands below, as used in the paper |
@@ -44,21 +45,26 @@ PROCESSES=8 ./robustness.py                                       # Robustness t
 ./rooted.py                                                       # Rooted exploration on the real graphs (minutes)
 ./extras.py                                                       # Other numbers quoted in the text (minutes)
 PROCESSES=8 ./webdomain.py                                        # The web graph (needs raw/uk-2014-tpd.arcs, see below; about half an hour)
+PROCESSES=8 ./decomposition.py                                    # Decomposition of harmonic centrality (about an hour; after webdomain.py)
 ```
 
 The web graph is not downloaded by `fetch.sh`. Download the BVGraph
-`uk-2014-tpd` in its symmetrized, loop-free version
-(`uk-2014-tpd-nat-sym-nl`: `.graph`, `.properties` and `.offsets` files)
-from the Laboratory for Web Algorithmics, <https://law.di.unimi.it/datasets.php>,
-and export it as an arc list with the WebGraph tools
+`uk-2014-tpd-nat` (files `uk-2014-tpd-nat.graph` and
+`uk-2014-tpd-nat.properties`) into `raw/` from the Laboratory for Web Algorithmics,
+<https://law.di.unimi.it/webdata/uk-2014-tpd/>, check it against
+`SHA256SUMS`, and export it as an arc list with the WebGraph tools
 (<https://webgraph.di.unimi.it/>):
 
 ```
 java -Xmx16g -cp "webgraph-jars/*" it.unimi.dsi.webgraph.ArcListASCIIGraph \
-    -g BVGraph uk-2014-tpd-nat-sym-nl raw/uk-2014-tpd.arcs
+    raw/uk-2014-tpd-nat raw/uk-2014-tpd.arcs
 ```
 
-The arc list (about 400 MB) is not part of the repository.
+`webdomain.py` symmetrizes the graph and removes its loops (the directed
+graph has 18.2 million arcs, 1.4 million of which are loops); the result is
+the symmetrized, loop-free graph of the paper, with 1 766 010
+vertices and 15 283 718 edges. The arc list (about 400 MB) is not part
+of the repository.
 
 For each shell the script prints the mean-field and actual sizes (as
 fractions of the connected component of the seed), the lower bound of

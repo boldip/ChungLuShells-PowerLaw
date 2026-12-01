@@ -129,7 +129,7 @@ in the doc-string.
 
 The directory [`realworld`](realworld) is independent of the Lean
 project: it contains the Python code and the derived data of the
-subsection "Two real-world networks" of the paper (shells and harmonic
+section "Experiments on real-world networks" of the paper (shells and harmonic
 centrality in the Twitch Gamers graph and in six snapshots of the
 Internet AS graph, against the mean-field prediction). See its
 [README](realworld/README.md).

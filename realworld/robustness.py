@@ -2,7 +2,7 @@
 
 """
     Robustness checks for the AS graph (paragraph "Robustness" of the
-    subsection "Two real-world networks" of the paper).
+    section "Experiments on real-world networks" of the paper).
 
     1. Measurement: the January 2026 snapshot without Hurricane Electric
        (AS6939, an open peering policy that inflates its degree), and the

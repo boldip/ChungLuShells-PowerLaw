@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 
 """
-    The analysis of the subsection "Two real-world networks" on a web
+    The analysis of the section "Experiments on real-world networks" on a web
     graph: the graph of the top private domains of the 2014 crawl of the
     .uk web by the Laboratory for Web Algorithmics (uk-2014-tpd),
     symmetrized and without loops (the motivating graphs of the paper are
     directed web graphs; here the direction of the links is ignored).
 
     The graph is read from raw/uk-2014-tpd.arcs, one edge "x<TAB>y" per
-    line, both directions present (see the README for how to produce it
-    from the LAW distribution). Exact harmonic centralities are computed
+    line (see the README for how to produce it from the LAW distribution);
+    the graph is symmetrized and its loops are removed here. Exact harmonic centralities are computed
     for a uniform random sample of the vertices of the connected component
     of the greedy clique (breadth-first visits from the sampled vertices),
     and all the statistics that involve harmonic centrality are computed
@@ -56,7 +56,10 @@ def load():
     e = np.loadtxt(ARCS, dtype=np.int64)
     n = int(e.max()) + 1
     A = sp.coo_matrix((np.ones(len(e), dtype=np.float32), (e[:, 0], e[:, 1])), shape=(n, n))
-    return ((A + A.T) > 0).astype(np.float32).tocsr()
+    A = ((A + A.T) > 0).astype(np.float32).tocsr()
+    A.setdiag(0)  # the public uk-2014-tpd-nat has loops; the paper's graph has none
+    A.eliminate_zeros()
+    return A
 
 
 def _harm(rows):

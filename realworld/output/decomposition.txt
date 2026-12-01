@@ -1,0 +1,17 @@
+twitch: variance of harm explained by n1+n2/2 R^2=0.930; median share of harm(v) in n1+n2/2 0.311
+    on R (paths of length >= 3): shells eta^2=0.529, 2-hop reach in groups of the shell sizes eta^2=0.731, linear fit on log 2-hop reach R^2=0.457
+as-2004: variance of harm explained by n1+n2/2 R^2=0.688; median share of harm(v) in n1+n2/2 0.046
+    on R (paths of length >= 3): shells eta^2=0.426, 2-hop reach in groups of the shell sizes eta^2=0.268, linear fit on log 2-hop reach R^2=0.136
+as-2008: variance of harm explained by n1+n2/2 R^2=0.659; median share of harm(v) in n1+n2/2 0.026
+    on R (paths of length >= 3): shells eta^2=0.558, 2-hop reach in groups of the shell sizes eta^2=0.387, linear fit on log 2-hop reach R^2=0.374
+as-2012: variance of harm explained by n1+n2/2 R^2=0.655; median share of harm(v) in n1+n2/2 0.019
+    on R (paths of length >= 3): shells eta^2=0.608, 2-hop reach in groups of the shell sizes eta^2=0.398, linear fit on log 2-hop reach R^2=0.426
+as-2016: variance of harm explained by n1+n2/2 R^2=0.684; median share of harm(v) in n1+n2/2 0.018
+    on R (paths of length >= 3): shells eta^2=0.558, 2-hop reach in groups of the shell sizes eta^2=0.364, linear fit on log 2-hop reach R^2=0.361
+as-2020: variance of harm explained by n1+n2/2 R^2=0.706; median share of harm(v) in n1+n2/2 0.015
+    on R (paths of length >= 3): shells eta^2=0.652, 2-hop reach in groups of the shell sizes eta^2=0.337, linear fit on log 2-hop reach R^2=0.288
+as-2026: variance of harm explained by n1+n2/2 R^2=0.754; median share of harm(v) in n1+n2/2 0.014
+    on R (paths of length >= 3): shells eta^2=0.523, 2-hop reach in groups of the shell sizes eta^2=0.327, linear fit on log 2-hop reach R^2=0.149
+uk-2014-tpd (sample): variance of harm explained by n1+n2/2 R^2=0.499; median share of harm(v) in n1+n2/2 0.003
+    on R (paths of length >= 3): shells eta^2=0.700, 2-hop reach in groups of the shell sizes eta^2=0.590, linear fit on log 2-hop reach R^2=0.786
+EXIT 0

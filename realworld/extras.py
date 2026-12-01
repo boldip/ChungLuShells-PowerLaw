@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 """
-    Numbers quoted in the text of the subsection "Two real-world networks"
+    Numbers quoted in the text of the section "Experiments on real-world networks"
     that are not printed by shells.py, baselines.py or robustness.py:
 
     - for every graph, the fraction of vertices of degree one, and the
@@ -13,18 +13,23 @@
       the greedy clique;
     - eta^2 of the shells, of the distance layers from the vertex of
       largest degree, and of the two together (Twitch, AS 2004, AS 2026);
+    - for every AS snapshot, the share of peering links among all the links,
+      and the median share of peering links among the links of the members
+      of the greedy clique and of CAIDA's top-tier carriers;
     - for AS 2026, the modes of the harmonic centrality of V(1) and V(2),
       and the split of V(1) by adjacency to the vertex of largest degree
       (Hurricane Electric, AS 6939).
 """
 
+import os
 import sys
 
 import numpy as np
+import pandas as pd
 from scipy.signal import find_peaks
 from scipy.stats import gaussian_kde
 
-from graphs import GRAPHS, load, load_harmonic, tier1
+from graphs import GRAPHS, HERE, load, load_harmonic, tier1
 from shells import greedy_clique, shells
 
 
@@ -44,6 +49,20 @@ def isolated_fraction(deg):
     return float((c * np.exp(logp)).sum() / c.sum())
 
 
+def peering(name, clique, t1):
+    """Share of peering links (relationship 0 in CAIDA's serial-1 files),
+    overall and, as a median over the vertices, for the clique and the tier-1."""
+    e = pd.read_csv(os.path.join(HERE, "raw", GRAPHS[name]), sep="|", comment="#", header=None).values
+    e = e[e[:, 0] != e[:, 1]]
+    peer = e[:, 2] == 0
+    ends = np.concatenate([e[:, 0], e[:, 1]])
+    p2 = np.concatenate([peer, peer]).astype(float)
+    ids, inv = np.unique(ends, return_inverse=True)
+    share = np.bincount(inv, p2) / np.bincount(inv)
+    med = lambda S: np.median(share[np.searchsorted(ids, S)])
+    return f"peering share of links {peer.mean():.2f}, median in the greedy clique {med(clique):.2f}, among tier-1 {med(t1):.2f}"
+
+
 def modes(x):
     xs = np.linspace(np.quantile(x, .005), np.quantile(x, .995), 600)
     y = gaussian_kde(x)(xs)
@@ -61,6 +80,7 @@ def main():
         if name != "twitch":
             t1 = tier1(name)
             line += f", tier-1 in the greedy clique {np.isin(t1, ids[C]).sum()}/{len(t1)}"
+            line += ", " + peering(name, ids[C], t1)
         print(line)
         if name in ("twitch", "as-2004", "as-2026"):
             h = load_harmonic(name, ids)
