@@ -16,14 +16,16 @@
        that the degrees alone would produce. Fixed random seed.
 
     For each graph it prints: number of vertices and edges, size N of the
-    connected component of the greedy clique, degree assortativity r,
+    connected component of the greedy clique, degree assortativity r
+    (Pearson) and rho (Spearman, more reliable for heavy tails),
     size of the greedy clique and how many of CAIDA's tier-1 ASes it
     contains, the mean-field coverage, eta^2, and for the first three
     shells the mean-field and actual size (as fractions of N), the
     certified lower bound and the minimum and mean harmonic centrality.
 
     Harmonic centralities of the modified graphs are recomputed exactly
-    (a few minutes in all, on all the cores).
+    (a few minutes in all; the number of worker processes is
+    min(#cores, 8), or the environment variable PROCESSES).
 """
 
 import multiprocessing as mp
@@ -33,12 +35,14 @@ import sys
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
+from scipy.stats import spearmanr
 
 import graphs
 import harmonic
 from shells import greedy_clique, lower_bound, meanfield, shells
 
 HE = 6939  # Hurricane Electric
+PROCESSES = int(os.environ.get("PROCESSES", min(os.cpu_count(), 8)))  # each worker needs memory: lower if needed
 SEED = 20261127
 SERIAL2 = os.path.join(graphs.HERE, "raw", "20260101.as-rel2.txt")
 
@@ -101,7 +105,7 @@ def harm(A):
     harmonic.A = A
     n = A.shape[0]
     batches = [np.arange(i, min(i + 256, n)) for i in range(0, n, 256)]
-    with mp.get_context("fork").Pool(os.cpu_count()) as pool:  # Forked: the workers share A
+    with mp.get_context("fork").Pool(PROCESSES) as pool:  # Forked: the workers share A
         return np.concatenate(pool.map(harmonic.visit, batches, chunksize=1))
 
 
@@ -109,7 +113,7 @@ def assortativity(A):
     deg = np.asarray(A.sum(1)).ravel()
     U = sp.triu(A, 1).tocoo()
     x, y = deg[U.row], deg[U.col]
-    return np.corrcoef(np.r_[x, y], np.r_[y, x])[0, 1]
+    return np.corrcoef(np.r_[x, y], np.r_[y, x])[0, 1], spearmanr(np.r_[x, y], np.r_[y, x]).statistic
 
 
 def report(tag, ids, A, t1, h=None):
@@ -127,7 +131,7 @@ def report(tag, ids, A, t1, h=None):
     mf, act = np.pad(mf, (0, L - len(mf))), np.pad(act, (0, L - K))
     eta2 = 1 - sum(x[s == k].var() * (s == k).sum() for k in range(K)) / N / x.var()
     cert = lower_bound(act)
-    print(f"{tag}: n={len(ids)} m={A.nnz // 2} N={N} r={assortativity(A):+.3f} clique={len(C)} "
+    print(f"{tag}: n={len(ids)} m={A.nnz // 2} N={N} r={assortativity(A)[0]:+.3f} rho={assortativity(A)[1]:+.3f} clique={len(C)} "
           f"tier-1 in clique={np.isin(t1, ids[C]).sum()}/{len(t1)} MF coverage={mf.sum() / N:.1%} eta^2={eta2:.3f}")
     for k in (1, 2, 3):
         y = x[s == k]

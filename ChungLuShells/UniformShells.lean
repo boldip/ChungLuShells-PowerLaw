@@ -1,7 +1,7 @@
 /-
   Checkable ingredients of the uniform (growing-horizon) shell theorem
   `thm:main-shells-uniform` and of the quantitative rate added to
-  Remark `rem:uniform`:
+  Lemma `rem:uniform`:
 
   * the rate exponent `a = min(3-γ, (γ-2)/2)` is positive and bounds
     from below all four powers occurring in the error terms;
@@ -22,7 +22,7 @@ open Real
 
 namespace ChungLuShells
 
-/-! ### The rate of Remark `rem:uniform` -/
+/-! ### The rate of Lemma `rem:uniform` -/
 
 /-- The rate exponent `a = min(3-γ, (γ-2)/2)` is positive on `(2,3)`. -/
 theorem rate_exponent_pos {γ : ℝ} (h2 : 2 < γ) (h3 : γ < 3) :

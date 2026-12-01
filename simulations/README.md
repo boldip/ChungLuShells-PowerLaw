@@ -22,7 +22,9 @@ All graphs are sampled with `networkx.expected_degree_graph`, that is,
 p_ij = min(w_i w_j / S, 1). A run with `--seed s` and `--sample k`
 draws the k graphs from `random.Random(s)`, so `chung_lu.py`,
 `chung_lu_rooted.py` and `shell_split.py` with the same n, gamma and
-seed use the same graphs. In the outputs, "a ± b" is the mean and the
+seed use the same graphs. The seeds (42 for the shell-size tables, 68 for the
+harmonic-centrality figures) were fixed when the experiments were first
+run. In the outputs, "a ± b" is the mean and the
 standard deviation over the samples (shell sizes) or over the vertices
 of the shell, pooled over the samples (harmonic centralities). The
 smoothed curves of the figures are Gaussian kernel density estimates.
@@ -56,7 +58,7 @@ Where to read the numbers in the outputs:
 - `harmonic_centrality (rooted prediction, giant component)`,
   `giant component fraction`, `KS distance` and the timings: the numbers
   quoted in the text for the rooted prediction of Algorithm 2 (with its
-  default parameters theta = 1, G = 2, 64 singleton classes and 128
+  default parameters kappa = 1 (the switch factor, option --rooted-switch), G = 2, 64 singleton classes and 128
   logarithmic classes).
 - `shell_split.py`: the modes of each sample, eta^2 for the shells, for
   the layers from vertex 1 and for the shells with V(1) split, and the

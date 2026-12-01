@@ -17,7 +17,10 @@ predicts from the degree sequence alone.
 | `harmonic/NAME.tsv` | Its output: one line `identifier<TAB>harmonic` per vertex |
 | `shells.py` | Greedy clique, shells, mean-field prediction, lower bound, table and figure of the paper |
 | `robustness.py` | Robustness checks of the AS graph: without Hurricane Electric, CAIDA serial-2 data, degree-preserving rewirings (fixed seed) |
-| `baselines.py` | Baselines for eta^2: shells against degree bins, layers from the top-degree vertex and from random seeds (fixed seed) |
+| `baselines.py` | Baselines for eta^2: shells against the degree, the k-core index, the access to hubs (largest neighbour degree, 2-hop reach), layers from the top-degree vertices and from random seeds (fixed seed per graph) |
+| `rooted.py` | The rooted exploration of the paper (from `../simulations`) run on the real graphs, against the exact harmonic centralities |
+| `SHA256SUMS` | Checksums of the raw files used in the paper (verified by `fetch.sh`) |
+| `output/` | The outputs of the commands below, as used in the paper |
 
 The graphs are `twitch` and `as-2004`, `as-2008`, `as-2012`, `as-2016`,
 `as-2020`, `as-2026`. Identifiers are the numeric ids of the Twitch
@@ -34,8 +37,9 @@ Python 3 with `numpy`, `scipy`, `pandas` and `matplotlib` is needed.
 ./shells.py as-2004 as-2008 as-2012 as-2016 as-2020 as-2026 \
     --seed caida                                                  # Shells around CAIDA's tier-1 clique
 ./shells.py as-2026 --members 20                                  # Who is in the clique and in each shell
-./robustness.py                                                   # Robustness table (a few minutes)
-./baselines.py                                                    # Baselines for eta^2 (about half an hour)
+PROCESSES=8 ./robustness.py                                       # Robustness table (a few minutes; PROCESSES limits memory)
+./baselines.py                                                    # Baselines for eta^2 (about an hour)
+./rooted.py                                                       # Rooted exploration on the real graphs (minutes)
 ```
 
 For each shell the script prints the mean-field and actual sizes (as

@@ -28,4 +28,5 @@ if [[ ! -f raw/large_twitch_edges.csv ]]; then
     unzip -q -j -o raw/twitch_gamers.zip '*large_twitch_edges.csv' -d raw
     rm raw/twitch_gamers.zip
 fi
+(cd raw && sha256sum -c ../SHA256SUMS)  # the files used in the paper
 ls -l raw

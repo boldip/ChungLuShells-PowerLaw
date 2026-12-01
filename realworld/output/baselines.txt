@@ -1,0 +1,119 @@
+twitch: N=168114 clique=16
+    shells (greedy clique)                   eta^2=0.576 (5 groups)
+    layers from the top-degree vertex        eta^2=0.420 (5 groups)
+    layers from the 16 top-degree vertices   eta^2=0.670 (5 groups)
+    degree, equal-frequency bins             eta^2=0.504 (5 groups)
+    largest neighbour degree, eq.-freq. bins eta^2=0.754 (5 groups)
+    sum of neighbour degrees, eq.-freq. bins eta^2=0.891 (5 groups)
+    2-hop reach, eq.-freq. bins              eta^2=0.909 (5 groups)
+    k-core index                             eta^2=0.597 (149 groups)
+    degree, log2 bins                        eta^2=0.552 (16 groups)
+    layers from a random vertex              eta^2 mean=0.395 min=0.251 max=0.539 (10 draws)
+    layers from 16 random vertices           eta^2 mean=0.464 min=0.420 max=0.508 (10 draws)
+    2-hop reach, 3 eq.-freq. bins            eta^2=0.826 (3 = number of shells with at least 1% of the vertices)
+    2-hop reach, 10 eq.-freq. bins           eta^2=0.955; with the shells 0.970: shells add +0.015 to the 2-hop reach, the 2-hop reach adds +0.394 to the shells
+    correlation of harmonic centrality with log(2-hop reach) within V(1): 0.969, V(2): 0.913
+    shells x log2-degree bins                eta^2=0.793: shells add +0.241 to the degree, the degree adds +0.217 to the shells
+as-2004: N=16565 clique=12
+    shells (greedy clique)                   eta^2=0.801 (6 groups)
+    shells (CAIDA tier-1 clique)             eta^2=0.801 (6 groups)
+    layers from the top-degree vertex        eta^2=0.746 (7 groups)
+    layers from the 12 top-degree vertices   eta^2=0.804 (6 groups)
+    degree, equal-frequency bins             eta^2=0.196 (3 groups)
+    largest neighbour degree, eq.-freq. bins eta^2=0.824 (6 groups)
+    sum of neighbour degrees, eq.-freq. bins eta^2=0.864 (6 groups)
+    2-hop reach, eq.-freq. bins              eta^2=0.858 (6 groups)
+    k-core index                             eta^2=0.267 (30 groups)
+    degree, log2 bins                        eta^2=0.237 (12 groups)
+    layers from a random vertex              eta^2 mean=0.639 min=0.491 max=0.758 (10 draws)
+    layers from 12 random vertices           eta^2 mean=0.646 min=0.525 max=0.722 (10 draws)
+    2-hop reach, 3 eq.-freq. bins            eta^2=0.781 (3 = number of shells with at least 1% of the vertices)
+    2-hop reach, 10 eq.-freq. bins           eta^2=0.883; with the shells 0.937: shells add +0.054 to the 2-hop reach, the 2-hop reach adds +0.136 to the shells
+    correlation of harmonic centrality with log(2-hop reach) within V(1): 0.862, V(2): 0.817
+    shells x log2-degree bins                eta^2=0.836: shells add +0.599 to the degree, the degree adds +0.035 to the shells
+as-2008: N=27318 clique=17
+    shells (greedy clique)                   eta^2=0.780 (6 groups)
+    shells (CAIDA tier-1 clique)             eta^2=0.778 (6 groups)
+    layers from the top-degree vertex        eta^2=0.636 (7 groups)
+    layers from the 17 top-degree vertices   eta^2=0.777 (6 groups)
+    degree, equal-frequency bins             eta^2=0.235 (3 groups)
+    largest neighbour degree, eq.-freq. bins eta^2=0.806 (6 groups)
+    sum of neighbour degrees, eq.-freq. bins eta^2=0.854 (6 groups)
+    2-hop reach, eq.-freq. bins              eta^2=0.844 (6 groups)
+    k-core index                             eta^2=0.327 (51 groups)
+    degree, log2 bins                        eta^2=0.295 (12 groups)
+    layers from a random vertex              eta^2 mean=0.596 min=0.455 max=0.741 (10 draws)
+    layers from 17 random vertices           eta^2 mean=0.622 min=0.527 max=0.745 (10 draws)
+    2-hop reach, 3 eq.-freq. bins            eta^2=0.756 (3 = number of shells with at least 1% of the vertices)
+    2-hop reach, 10 eq.-freq. bins           eta^2=0.870; with the shells 0.925: shells add +0.055 to the 2-hop reach, the 2-hop reach adds +0.145 to the shells
+    correlation of harmonic centrality with log(2-hop reach) within V(1): 0.831, V(2): 0.825
+    shells x log2-degree bins                eta^2=0.832: shells add +0.537 to the degree, the degree adds +0.052 to the shells
+as-2012: N=40109 clique=19
+    shells (greedy clique)                   eta^2=0.713 (7 groups)
+    shells (CAIDA tier-1 clique)             eta^2=0.716 (7 groups)
+    layers from the top-degree vertex        eta^2=0.611 (7 groups)
+    layers from the 19 top-degree vertices   eta^2=0.760 (6 groups)
+    degree, equal-frequency bins             eta^2=0.308 (3 groups)
+    largest neighbour degree, eq.-freq. bins eta^2=0.799 (7 groups)
+    sum of neighbour degrees, eq.-freq. bins eta^2=0.819 (7 groups)
+    2-hop reach, eq.-freq. bins              eta^2=0.818 (7 groups)
+    k-core index                             eta^2=0.392 (58 groups)
+    degree, log2 bins                        eta^2=0.350 (12 groups)
+    layers from a random vertex              eta^2 mean=0.617 min=0.483 max=0.721 (10 draws)
+    layers from 19 random vertices           eta^2 mean=0.649 min=0.589 max=0.688 (10 draws)
+    2-hop reach, 3 eq.-freq. bins            eta^2=0.706 (3 = number of shells with at least 1% of the vertices)
+    2-hop reach, 10 eq.-freq. bins           eta^2=0.845; with the shells 0.917: shells add +0.073 to the 2-hop reach, the 2-hop reach adds +0.205 to the shells
+    correlation of harmonic centrality with log(2-hop reach) within V(1): 0.819, V(2): 0.842
+    shells x log2-degree bins                eta^2=0.811: shells add +0.460 to the degree, the degree adds +0.098 to the shells
+as-2016: N=52838 clique=20
+    shells (greedy clique)                   eta^2=0.646 (6 groups)
+    shells (CAIDA tier-1 clique)             eta^2=0.637 (6 groups)
+    layers from the top-degree vertex        eta^2=0.580 (7 groups)
+    layers from the 20 top-degree vertices   eta^2=0.750 (7 groups)
+    degree, equal-frequency bins             eta^2=0.377 (3 groups)
+    largest neighbour degree, eq.-freq. bins eta^2=0.799 (6 groups)
+    sum of neighbour degrees, eq.-freq. bins eta^2=0.795 (6 groups)
+    2-hop reach, eq.-freq. bins              eta^2=0.812 (6 groups)
+    k-core index                             eta^2=0.486 (81 groups)
+    degree, log2 bins                        eta^2=0.424 (13 groups)
+    layers from a random vertex              eta^2 mean=0.629 min=0.481 max=0.738 (10 draws)
+    layers from 20 random vertices           eta^2 mean=0.655 min=0.571 max=0.727 (10 draws)
+    2-hop reach, 3 eq.-freq. bins            eta^2=0.705 (3 = number of shells with at least 1% of the vertices)
+    2-hop reach, 10 eq.-freq. bins           eta^2=0.846; with the shells 0.907: shells add +0.061 to the 2-hop reach, the 2-hop reach adds +0.261 to the shells
+    correlation of harmonic centrality with log(2-hop reach) within V(1): 0.871, V(2): 0.842
+    shells x log2-degree bins                eta^2=0.776: shells add +0.352 to the degree, the degree adds +0.130 to the shells
+as-2020: N=67306 clique=37
+    shells (greedy clique)                   eta^2=0.754 (8 groups)
+    shells (CAIDA tier-1 clique)             eta^2=0.580 (7 groups)
+    layers from the top-degree vertex        eta^2=0.668 (8 groups)
+    layers from the 37 top-degree vertices   eta^2=0.785 (8 groups)
+    degree, equal-frequency bins             eta^2=0.471 (4 groups)
+    largest neighbour degree, eq.-freq. bins eta^2=0.834 (8 groups)
+    sum of neighbour degrees, eq.-freq. bins eta^2=0.852 (8 groups)
+    2-hop reach, eq.-freq. bins              eta^2=0.855 (8 groups)
+    k-core index                             eta^2=0.539 (127 groups)
+    degree, log2 bins                        eta^2=0.494 (13 groups)
+    layers from a random vertex              eta^2 mean=0.680 min=0.583 max=0.776 (10 draws)
+    layers from 37 random vertices           eta^2 mean=0.646 min=0.579 max=0.703 (10 draws)
+    2-hop reach, 4 eq.-freq. bins            eta^2=0.796 (4 = number of shells with at least 1% of the vertices)
+    2-hop reach, 10 eq.-freq. bins           eta^2=0.856; with the shells 0.944: shells add +0.088 to the 2-hop reach, the 2-hop reach adds +0.190 to the shells
+    correlation of harmonic centrality with log(2-hop reach) within V(1): 0.955, V(2): 0.882
+    shells x log2-degree bins                eta^2=0.822: shells add +0.328 to the degree, the degree adds +0.068 to the shells
+as-2026: N=78667 clique=71
+    shells (greedy clique)                   eta^2=0.676 (8 groups)
+    shells (CAIDA tier-1 clique)             eta^2=0.501 (7 groups)
+    layers from the top-degree vertex        eta^2=0.641 (8 groups)
+    layers from the 71 top-degree vertices   eta^2=0.795 (7 groups)
+    degree, equal-frequency bins             eta^2=0.533 (4 groups)
+    largest neighbour degree, eq.-freq. bins eta^2=0.870 (8 groups)
+    sum of neighbour degrees, eq.-freq. bins eta^2=0.873 (8 groups)
+    2-hop reach, eq.-freq. bins              eta^2=0.875 (8 groups)
+    k-core index                             eta^2=0.599 (146 groups)
+    degree, log2 bins                        eta^2=0.559 (14 groups)
+    layers from a random vertex              eta^2 mean=0.626 min=0.384 max=0.751 (10 draws)
+    layers from 71 random vertices           eta^2 mean=0.616 min=0.590 max=0.660 (10 draws)
+    2-hop reach, 3 eq.-freq. bins            eta^2=0.762 (3 = number of shells with at least 1% of the vertices)
+    2-hop reach, 10 eq.-freq. bins           eta^2=0.892; with the shells 0.951: shells add +0.059 to the 2-hop reach, the 2-hop reach adds +0.275 to the shells
+    correlation of harmonic centrality with log(2-hop reach) within V(1): 0.969, V(2): 0.898
+    shells x log2-degree bins                eta^2=0.781: shells add +0.222 to the degree, the degree adds +0.105 to the shells
+ALLDONE
