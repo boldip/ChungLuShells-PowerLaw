@@ -155,3 +155,14 @@ lake build           # a successful build = all proofs check
 ```
 
 Pinned to mathlib `v4.35.0-rc2` (toolchain `leanprover/lean4:v4.35.0-rc2`).
+
+## License
+
+The code, the Lean formalization and the derived data in this repository
+(the outputs in `simulations/output`, `realworld/output` and
+`realworld/harmonic`) are released under the Apache License, Version 2.0
+(see [`LICENSE`](LICENSE)). The raw input data are not part of the
+repository: they are downloaded by `realworld/fetch.sh` (or as described in
+[`realworld/README.md`](realworld/README.md)) and remain subject to the
+terms of their providers (CAIDA, the Twitch Gamers dataset, and the
+Laboratory for Web Algorithmics).
