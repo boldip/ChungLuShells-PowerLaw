@@ -8,3 +8,9 @@ import ChungLuShells.Harmonic
 import ChungLuShells.Sandwich
 import ChungLuShells.CentralHalo
 import ChungLuShells.UniformShells
+import ChungLuShells.CliqueSteps
+import ChungLuShells.HaloSteps
+import ChungLuShells.CentralSteps
+import ChungLuShells.MartingaleSteps
+import ChungLuShells.CliqueAssembly
+import ChungLuShells.HaloAssembly

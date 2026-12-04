@@ -13,8 +13,10 @@ Lean statement names the paper result it belongs to.
 
 ## What is (and is not) formalized
 
-The paper mixes three kinds of mathematics, of which the first two are
-machine-checked.
+The paper mixes four kinds of mathematics, of which the first three are
+machine-checked: exact finite statements, the closed-form algebra of the
+asymptotic proofs, and every other deterministic step of the proofs
+(sections 1 to 3 below). What remains on paper is listed in section 4.
 
 ### 1. Exact finite or deterministic statements
 
@@ -90,21 +92,67 @@ machine-checked.
   point (U4), the admissibility of ε̂ = 1/(8K²) — are verified in
   `UniformShells.lean`.
 
-### 3. Not formalized (deliberately)
+### 3. The deterministic steps of the probabilistic and asymptotic proofs
 
-The asymptotic and probabilistic scaffolding — the ∼ and o(·) calculus
-over families of weight vectors, the sum-to-integral comparisons for
-monotone integrands in the proofs of `lemma:whalo` and
-`lemma:whaloweight`, the measure-theoretic side of the exploration
-filtration (the principle of deferred decisions, including the
-exploration step `lemma:explore`, and the conditional Chernoff bound), and the results imported from the literature (the
-ultra-small-world lemma `lem:distance-upper`, via van der Hofstad's
-*Random Graphs and Complex Networks* vol. 2, Chapter 6, transferred from
-the Norros-Reittu graph by a coupling, and the law of large numbers for
-the giant component, via vdH vol. 2 /
-Bollobás–Janson–Riordan) — is **not** formalized: every inequality our
-own arguments consume is machine-checked, but those arguments
-themselves live on paper, or in the cited references.
+The proofs of the asymptotic theorems interleave deterministic steps
+(finite sums, products and their bounds, sum-to-integral comparisons,
+explicit integrals and changes of variables, exponent comparisons,
+bookkeeping of constants) with probabilistic and asymptotic ones. All
+the deterministic steps are formalized, in six further modules.
+
+- `CliqueSteps.lean` and `CliqueAssembly.lean`: the proof of Theorem
+  `thm:clique-size` (the rewriting of p_ij, the bounds on ij and on
+  ij/x_n², the product bound on q_{i_max+t}, the Gaussian sum, the
+  monotonicity of q_i, and the assembled bound
+  Σ_{i>i_max} q_i ≤ 5 + √(32π(γ−1)i_max) + n·exp(−i_max/(128(γ−1))) for
+  i_max ≥ 6), the deterministic steps of Theorem `thm:clique-weight` and
+  of Lemma `lemma:W`, the two-sided bound `eqn:S-sharp` on S (by
+  sum-to-integral comparison) with the exponent facts that follow it,
+  the role of h_n, and Remark `rem:whaloweight-hyp`.
+- `HaloSteps.lean` and `HaloAssembly.lean`: Lemma `lemma:whalo` and
+  Lemma `lemma:uniform` in deterministic form, that is, for the exact
+  sums φ(X) = Σ_{v∉X}(1 − Π_{u∈X}(1 − p_uv)) and
+  H(X) = Σ_{v∉X} w_v(1 − Π_{u∈X}(1 − p_uv)) in place of E|∂X| and
+  E[W(∂X)], for every n ≥ 1, with the explicit constant C of
+  `lemma:uniform` (`Cunif`, and n₀ = 1); and every step of the proof of
+  Lemma `lemma:whaloweight` (Steps 1 to 5, including the two-sided
+  bound on H(X) in terms of the truncated Gamma integral J).
+- `CentralSteps.lean`: the deterministic steps of Theorems
+  `thm:central-halo-size` and `thm:central-halo-weight` (variance and
+  double-sum bounds, tail sum of the squared weights), of Theorem
+  `thm:harmonic-centrality-expected` (distance sandwiches, choice of ε′,
+  final combination), and of Lemma `lem:distance-upper` (coupling, the
+  exact count of the vertices of weight above x, the choice of β′, the
+  inclusion of the giant-weight vertices in the certified clique, and
+  the sphere step in any simple graph).
+- `MartingaleSteps.lean`: the deterministic steps of Theorems
+  `thm:main-shells-martingale` (the closed form of w̄_k including the
+  factor λ^(δ^k), β_k ≥ β₀ > 0, the identity for M(V(k)) and its
+  distance from w̄_{k+1}, the bias and error chains of Part 3, the
+  summation of the one-step bounds, the choice of ε̂) and
+  `thm:main-shells-uniform` (the constants c₁, c₂ of `eqn:wbar-uniform`,
+  the ratio chain, the geometric sums of (U1) and (U3), (U2), (U4)),
+  and the chain in the proof of Corollary `cor:ball-small`.
+
+### 4. Not formalized
+
+- The probabilistic steps: the identification of probabilities and
+  expectations with the deterministic sums above (independence of the
+  edges, e.g. E|∂X| = φ(X)), union bounds over events, the
+  independence property of the greedy construction of the central
+  clique, the inequalities of Markov and Chebyshev, the conditional
+  Chernoff bound, and the measure-theoretic side of the exploration
+  filtration (the principle of deferred decisions, including the
+  exploration step `lemma:explore`).
+- The asymptotic calculus: the ∼, o(·), O(·) and Θ(·) claims and the
+  passages to the limit ("for n large enough") that turn the formalized
+  explicit bounds into the asymptotic statements.
+- The results imported from the literature: the ultra-small-world
+  lemma `lem:distance-upper`, via van der Hofstad's *Random Graphs and
+  Complex Networks* vol. 2, Chapter 6, transferred from the
+  Norros-Reittu graph by a coupling (whose deterministic part is
+  formalized), and the law of large numbers for the giant component,
+  via vdH vol. 2 / Bollobás–Janson–Riordan.
 
 ## File map
 
@@ -120,6 +168,12 @@ themselves live on paper, or in the cited references.
 | `Concentration.lean` | Ingredients of the martingale proof of Theorem `thm:main-shells-martingale`: positivity of the Chernoff exponent β_k = 1 − δ^(k+2)/2 − 1/(γ−1); the one-step variance bound Σ wᵢ²qᵢ(1−qᵢ) ≤ b·Σ wᵢqᵢ; the contraction \|x^δ − 1\| ≤ \|x − 1\|; the Part-3 constants (bias ε_k+(2+ε_k)ε̂ < 1/2, error chain closes at ε_k+4ε̂ = ε_{k+1}) | ✓ |
 | `CentralHalo.lean` | Exponent identities of the central-clique halo section (`sec:halocentralclique`): the Chebyshev exponents 1 − (γ−2)²/2 − (5−γ)/4 = (3−γ)(2γ−3)/4 > 0 (size LLN) and (3−γ)(2γ²−9γ+11)/(4(γ−1)) > 0 (weight LLN; the quadratic has negative discriminant, proved by completing the square); the variance/mean exponent −(3−γ)(γ²−2γ+2)/(2(γ−1)) < 0 for the certified-halo weight; the tail-sum exponent identity 2/(γ−1) + (3−γ)(1 − 2/(γ−1)) = 1 + (3−γ)(γ−2)/(γ−1) for ∑_{i>h_n} wᵢ² | ✓ |
 | `UniformShells.lean` | Ingredients of the growing-horizon Theorem `thm:main-shells-uniform` and of the rate in Lemma `lemma:uniform`: a = min(3−γ, (γ−2)/2) > 0 bounds all four occurring powers, with the collapse θ^p ≤ θ^a; b = (γ−2)/(γ−1) ∈ (0,1); the accuracy ε̂ = 1/(8K²) is Part-3 admissible with 4K·ε̂ = 1/(2K); the horizon bound δ^(K+1) ≥ δ·y^(−c) whenever K ≤ c·log y/log(1/δ) (point (U1), with y in the role of log n); δ(1−δ)/2 ≤ 1/8 < 1/(γ−1) (point (U4)); the uniform λ-factor bound \|λ^(δᵏ) − 1\| ≤ \|λ − 1\| (point (U1), via the contraction of `Concentration.lean`) | ✓ |
+| `CliqueSteps.lean` | Deterministic steps of Theorem `thm:clique-size` (p_ij rewriting, bounds on ij and ij/x_n², product bound, Gaussian sum, monotonicity of q_i), Theorem `thm:clique-weight`, Lemma `lemma:W`, `eqn:S-sharp` and the exponent facts after it, Corollary `cor:certified-halo-weight` (closed form), the role of h_n, Remark `rem:whaloweight-hyp` | ✓ |
+| `CliqueAssembly.lean` | Proof of Theorem `thm:clique-size`, assembled: Σ_{i>i_max} q_i ≤ 5 + √(32π(γ−1)i_max) + n·exp(−i_max/(128(γ−1))) for i_max ≥ 6, n ≥ 2i_max | ✓ |
+| `HaloSteps.lean` | Every step of the proofs of Lemma `lemma:whalo` (Steps 1 to 5), Lemma `lemma:whaloweight` (Steps 1 to 5) and the bullets of Lemma `lemma:uniform`: sums, products, sum-to-integral comparisons, changes of variables, truncated Gamma tails, ratio identities | ✓ |
+| `HaloAssembly.lean` | Lemma `lemma:whalo` for φ(X) (every n ≥ 1); the two-sided bound on H(X) in the proof of Lemma `lemma:uniform`; Lemma `lemma:uniform` for φ(X) and H(X), with explicit C and n₀ = 1 | ✓ |
+| `CentralSteps.lean` | Deterministic steps of Theorems `thm:central-halo-size`, `thm:central-halo-weight`, `thm:harmonic-centrality-expected` and Lemma `lem:distance-upper` | ✓ |
+| `MartingaleSteps.lean` | Deterministic steps of Theorems `thm:main-shells-martingale` (Parts 1 to 4) and `thm:main-shells-uniform` (U1 to U5), and of Corollary `cor:ball-small` | ✓ |
 
 Statements are kept as close to the paper as Lean allows; where Lean
 forces an extra hypothesis or a sharper formulation, this is recorded
