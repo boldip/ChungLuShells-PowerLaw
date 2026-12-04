@@ -2,7 +2,7 @@
 
 Companion repository of the paper *"Main Shell Structure in Chung-Lu
 Power-Law Graphs"*. It contains a Lean 4 / mathlib project that
-formalizes and verifies the non-asymptotic core of the paper:
+formalizes and verifies the deterministic and asymptotic content of the paper:
 `lake build` re-checks all proofs, and there are no unproven
 placeholders (`sorry`-free).
 
@@ -13,10 +13,15 @@ Lean statement names the paper result it belongs to.
 
 ## What is (and is not) formalized
 
-The paper mixes four kinds of mathematics, of which the first three are
+The paper mixes five kinds of mathematics, of which the first four are
 machine-checked: exact finite statements, the closed-form algebra of the
-asymptotic proofs, and every other deterministic step of the proofs
-(sections 1 to 3 below). What remains on paper is listed in section 4.
+asymptotic proofs, every other deterministic step of the proofs, and the
+asymptotic calculus (∼, o(·), O(·), Θ(·), limits, "for n large",
+uniformity in k) that turns the explicit bounds into the theorems as
+stated (sections 1 to 4 below). What remains on paper, the
+model-specific probabilistic facts and the results imported from the
+literature, is listed in section 5; in the Lean statements these enter
+as explicit hypotheses.
 
 ### 1. Exact finite or deterministic statements
 
@@ -134,25 +139,73 @@ the deterministic steps are formalized, in six further modules.
   the ratio chain, the geometric sums of (U1) and (U3), (U2), (U4)),
   and the chain in the proof of Corollary `cor:ball-small`.
 
-### 4. Not formalized
+### 4. The asymptotic layer
 
-- The probabilistic steps: the identification of probabilities and
-  expectations with the deterministic sums above (independence of the
-  edges, e.g. E|∂X| = φ(X)), union bounds over events, the
-  independence property of the greedy construction of the central
-  clique, the inequalities of Markov and Chebyshev, the conditional
-  Chernoff bound, and the measure-theoretic side of the exploration
-  filtration (the principle of deferred decisions, including the
-  exploration step `lemma:explore`).
-- The asymptotic calculus: the ∼, o(·), O(·) and Θ(·) claims and the
-  passages to the limit ("for n large enough") that turn the formalized
-  explicit bounds into the asymptotic statements.
+Six further modules state the theorems of the paper with Lean's
+asymptotic vocabulary (mathlib's `IsEquivalent` for ∼, `IsLittleO`,
+`IsBigO`, `IsTheta`, `Tendsto` along `atTop`; "uniformly in k ≤ K(n)"
+is `∀ᶠ n in atTop, ∀ k ≤ K n, …`) and derive them from the explicit
+bounds of sections 1 to 3. Wherever a proof uses a property of the
+random graph (an expectation identity, an independence property, a
+Chernoff bound), that property is a hypothesis of the Lean theorem, on
+real sequences or on random variables over an abstract probability
+space; the generic probabilistic inferences (Markov and Chebyshev
+inequalities turned into convergence in probability, tail bounds turned
+into asymptotics of expectations, finite intersections of events of
+probability tending to 1, diagonal sequences) are proved with mathlib's
+measure theory.
+
+- `AsymWeights.lean`: S ∼ ((γ−1)/(γ−2))·n with the Θ(n^(−b)) relative
+  deficit, x_n and its correction term, Theorem `thm:mainclique` (the
+  O(n^(−min{(γ−2)/(γ−1),(3−γ)/2})) relative error, Θ(n^((3−γ)/2)),
+  o(√n)), h_n = Θ(n^(3−γ)), Lemma `lemma:W`, and the asymptotic parts of
+  Theorems `thm:clique-size` and `thm:clique-weight`, including their
+  laws of large numbers.
+- `AsymHalo.lean`: the conclusions of Lemmas `lemma:whalo` and
+  `lemma:whaloweight` (derived from `lemma:uniform`), Remark
+  `rem:whaloweight-hyp`, Theorem `thm:maincliquehalo`, Corollary
+  `cor:certified-halo-weight` with its closed form, and Theorems
+  `thm:central-halo-size` and `thm:central-halo-weight`, including the
+  Chebyshev laws of large numbers.
+- `AsymShells.lean`: Theorem `thm:main-shells-martingale` (the closed
+  form of Part 1, the comparisons of powers of n, the summation into
+  O(exp(−n^β)), the passage from tail bounds to E[W_k] ∼ w̄_k and
+  E|V(k+1)| ∼ w̄_k), Corollary `cor:main-shells-growth`, Theorem
+  `thm:main-shells-uniform` (K(n), ρ_n, (U1) to (U5), and
+  E[W_k] = w̄_k(1 + O(1/log log n)) uniformly in k ≤ K(n)), and
+  Corollary `cor:ball-small`.
+- `AsymHarmonic.lean`: Theorem `thm:harmonic-centrality-expected` (the
+  three classes of vertices, the o(n/s_max) bookkeeping, both
+  formulations, uniformly in v ∈ V(s)), Corollary `cor:clique-in-giant`,
+  the asymptotic steps of Lemma `lem:distance-upper` (including the
+  diagonal sequence ε′ → 0), and the deterministic core of Lemma
+  `lemma:explore` (the BFS layers depend only on the edges at the
+  explored vertices).
+- `HarmGiant.lean`: distances, harmonic centrality and shell indices
+  computed in the connected component of a vertex coincide with those
+  computed in the whole graph, so Theorem
+  `thm:harmonic-centrality-expected` holds for the whole graph.
+- `AsymModel.lean`: connects the modules on the concrete model, so that
+  the facts about the certified clique C̄_n = {1, …, i_max} assumed by
+  `AsymHalo` and `AsymShells` (Lemma `lemma:W`, S = Θ(n), C̄_n
+  eventually nonempty) are proved rather than assumed.
+
+### 5. Not formalized (hypotheses of the Lean theorems)
+
+- The model-specific probabilistic facts: the identification of
+  probabilities and expectations with the deterministic sums (independence
+  of the edges, e.g. E|∂X| = φ(X)), the independence property of the
+  greedy construction of the central clique, the decompositions and
+  variance bounds of the central-halo proofs, the conditional Chernoff
+  bound along the exploration filtration, and the principle of deferred
+  decisions in Lemma `lemma:explore`.
 - The results imported from the literature: the ultra-small-world
   lemma `lem:distance-upper`, via van der Hofstad's *Random Graphs and
   Complex Networks* vol. 2, Chapter 6, transferred from the
   Norros-Reittu graph by a coupling (whose deterministic part is
   formalized), and the law of large numbers for the giant component,
-  via vdH vol. 2 / Bollobás–Janson–Riordan.
+  via vdH vol. 2 / Bollobás-Janson-Riordan.
+- The numerical example after `eqn:S-sharp` (γ = 2.1, n = 10⁶).
 
 ## File map
 
@@ -174,6 +227,12 @@ the deterministic steps are formalized, in six further modules.
 | `HaloAssembly.lean` | Lemma `lemma:whalo` for φ(X) (every n ≥ 1); the two-sided bound on H(X) in the proof of Lemma `lemma:uniform`; Lemma `lemma:uniform` for φ(X) and H(X), with explicit C and n₀ = 1 | ✓ |
 | `CentralSteps.lean` | Deterministic steps of Theorems `thm:central-halo-size`, `thm:central-halo-weight`, `thm:harmonic-centrality-expected` and Lemma `lem:distance-upper` | ✓ |
 | `MartingaleSteps.lean` | Deterministic steps of Theorems `thm:main-shells-martingale` (Parts 1 to 4) and `thm:main-shells-uniform` (U1 to U5), and of Corollary `cor:ball-small` | ✓ |
+| `AsymWeights.lean` | Asymptotics of S, x_n, h_n; Theorem `thm:mainclique`; Lemma `lemma:W`; Theorems `thm:clique-size` and `thm:clique-weight` (∼ and laws of large numbers) | ✓ |
+| `AsymHalo.lean` | Conclusions of Lemmas `lemma:whalo`, `lemma:whaloweight`; Remark `rem:whaloweight-hyp`; Theorem `thm:maincliquehalo`; Corollary `cor:certified-halo-weight`; Theorems `thm:central-halo-size`, `thm:central-halo-weight` | ✓ |
+| `AsymShells.lean` | Theorems `thm:main-shells-martingale`, `thm:main-shells-uniform`; Corollaries `cor:main-shells-growth`, `cor:ball-small` | ✓ |
+| `AsymHarmonic.lean` | Theorem `thm:harmonic-centrality-expected`; Corollary `cor:clique-in-giant`; asymptotic steps of Lemma `lem:distance-upper`; deterministic core of Lemma `lemma:explore` | ✓ |
+| `HarmGiant.lean` | Theorem `thm:harmonic-centrality-expected` for the whole graph: harmonic centrality and shell index computed in the connected component of v coincide with those computed in the whole graph | ✓ |
+| `AsymModel.lean` | The asymptotic modules instantiated on the concrete model (certified clique, Lemma `lemma:W`, standing hypotheses of the shell theorems) | ✓ |
 
 Statements are kept as close to the paper as Lean allows; where Lean
 forces an extra hypothesis or a sharper formulation, this is recorded

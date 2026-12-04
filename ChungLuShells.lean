@@ -14,3 +14,9 @@ import ChungLuShells.CentralSteps
 import ChungLuShells.MartingaleSteps
 import ChungLuShells.CliqueAssembly
 import ChungLuShells.HaloAssembly
+import ChungLuShells.AsymWeights
+import ChungLuShells.AsymHalo
+import ChungLuShells.AsymShells
+import ChungLuShells.AsymHarmonic
+import ChungLuShells.AsymModel
+import ChungLuShells.HarmGiant
