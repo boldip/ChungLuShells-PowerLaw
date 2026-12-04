@@ -13,15 +13,19 @@ Lean statement names the paper result it belongs to.
 
 ## What is (and is not) formalized
 
-The paper mixes five kinds of mathematics, of which the first four are
+The paper mixes six kinds of mathematics, of which the first five are
 machine-checked: exact finite statements, the closed-form algebra of the
-asymptotic proofs, every other deterministic step of the proofs, and the
+asymptotic proofs, every other deterministic step of the proofs, the
 asymptotic calculus (∼, o(·), O(·), Θ(·), limits, "for n large",
 uniformity in k) that turns the explicit bounds into the theorems as
-stated (sections 1 to 4 below). What remains on paper, the
-model-specific probabilistic facts and the results imported from the
-literature, is listed in section 5; in the Lean statements these enter
-as explicit hypotheses.
+stated, and the probabilistic arguments, carried out on the Chung-Lu
+random graph defined as a probability space (sections 1 to 5 below). As
+a result, the theorems of the paper on the central clique, on its halo
+and on the main shell structure are proved in Lean from the definition
+of the model, with no hypothesis other than 2 < γ < 3. What remains on
+paper, namely the results imported from the literature (which enter the
+harmonic-centrality theorems as explicit hypotheses), is listed in
+section 6.
 
 ### 1. Exact finite or deterministic statements
 
@@ -149,7 +153,7 @@ bounds of sections 1 to 3. Wherever a proof uses a property of the
 random graph (an expectation identity, an independence property, a
 Chernoff bound), that property is a hypothesis of the Lean theorem, on
 real sequences or on random variables over an abstract probability
-space; the generic probabilistic inferences (Markov and Chebyshev
+space (section 5 then proves these properties on the model); the generic probabilistic inferences (Markov and Chebyshev
 inequalities turned into convergence in probability, tail bounds turned
 into asymptotics of expectations, finite intersections of events of
 probability tending to 1, diagonal sequences) are proved with mathlib's
@@ -190,21 +194,60 @@ measure theory.
   `AsymHalo` and `AsymShells` (Lemma `lemma:W`, S = Θ(n), C̄_n
   eventually nonempty) are proved rather than assumed.
 
-### 5. Not formalized (hypotheses of the Lean theorems)
+### 5. The probabilistic layer
 
-- The model-specific probabilistic facts: the identification of
-  probabilities and expectations with the deterministic sums (independence
-  of the edges, e.g. E|∂X| = φ(X)), the independence property of the
-  greedy construction of the central clique, the decompositions and
-  variance bounds of the central-halo proofs, the conditional Chernoff
-  bound along the exploration filtration, and the principle of deferred
-  decisions in Lemma `lemma:explore`.
+The Chung-Lu graph is defined as a probability space, and the
+probabilistic steps of the proofs are carried out on it. The sample
+space is the finite set of edge configurations Ω_n = (unordered pairs of
+vertices → Bool), with the product measure μ_{γ,n} of independent
+Bernoulli(p_ij) coordinates, p_ij = min(w_i w_j/S, 1). Since the space
+changes with n, convergence in probability is stated for the family:
+P_n[|X_n − c| ≥ ε] → 0 for every ε > 0.
+
+- `CLModel.lean`: the space and the measure; cylinder probabilities;
+  functions that depend on disjoint sets of edges are independent, also
+  conditionally on an event that depends on a further disjoint set of
+  edges (the principle of deferred decisions); the halo ∂X as a random
+  set, with P[v ∈ ∂X] = 1 − Π_{u∈X}(1 − p_uv), E|∂X| = φ(X),
+  E[W(∂X)] = H(X), the independence of the indicators and the variance
+  formulas (Lemmas `lemma:whalo`, `lemma:whaloweight`).
+- `Chernoff.lean`: the multiplicative Chernoff bound `eqn:chernoff`,
+  P[|Z − M| ≥ εM] ≤ 2 exp(−ε²M/(3b)), for sums of independent variables
+  with values in [0, b], also in conditional form.
+- `ProbFamily.lean`: convergence in probability for a family of
+  probability spaces; the Markov and Chebyshev arguments.
+- `GreedyClique.lean`: the central (greedy) clique C_n as a random set;
+  C̄_n ⊆ C_n almost surely; P[i ∈ C_n] ≤ Π_{j≤i_max} p_ij; the
+  independence property `eq:greedy-independence`; Theorems
+  `thm:clique-size` and `thm:clique-weight` in full, including the laws
+  of large numbers.
+- `CentralHaloProb.lean`: Theorems `thm:central-halo-size` and
+  `thm:central-halo-weight` in full (decompositions, union bounds,
+  variance bounds, laws of large numbers), and Theorem
+  `thm:maincliquehalo` and Corollary `cor:certified-halo-weight` with
+  genuine expectations.
+- `Exploration.lean` and `ExplorationFinal.lean`: the shells V(k) around
+  the certified clique as random sets; the layers up to step k depend
+  only on the edges with an endpoint in B(k−1); the conditional means
+  `eqn:conditional-means`; the conditional Chernoff step and the
+  one-step bound `eqn:good-event-bound`; and, in full, Theorem
+  `thm:main-shells-martingale` (Parts 2 to 4), Corollary
+  `cor:main-shells-growth`, Theorem `thm:main-shells-uniform` and
+  Corollary `cor:ball-small`.
+- `ExploreLemma.lean`: Lemma `lemma:explore`, for an arbitrary seed set.
+
+### 6. Not formalized
+
 - The results imported from the literature: the ultra-small-world
   lemma `lem:distance-upper`, via van der Hofstad's *Random Graphs and
   Complex Networks* vol. 2, Chapter 6, transferred from the
   Norros-Reittu graph by a coupling (whose deterministic part is
   formalized), and the law of large numbers for the giant component,
-  via vdH vol. 2 / Bollobás-Janson-Riordan.
+  via vdH vol. 2 / Bollobás-Janson-Riordan. They are hypotheses of the
+  Lean versions of Lemma `lem:distance-upper`, Corollary
+  `cor:clique-in-giant` and Theorem `thm:harmonic-centrality-expected`
+  (`AsymHarmonic.lean`, `HarmGiant.lean`), whose remaining steps are
+  checked.
 - The numerical example after `eqn:S-sharp` (γ = 2.1, n = 10⁶).
 
 ## File map
@@ -233,6 +276,13 @@ measure theory.
 | `AsymHarmonic.lean` | Theorem `thm:harmonic-centrality-expected`; Corollary `cor:clique-in-giant`; asymptotic steps of Lemma `lem:distance-upper`; deterministic core of Lemma `lemma:explore` | ✓ |
 | `HarmGiant.lean` | Theorem `thm:harmonic-centrality-expected` for the whole graph: harmonic centrality and shell index computed in the connected component of v coincide with those computed in the whole graph | ✓ |
 | `AsymModel.lean` | The asymptotic modules instantiated on the concrete model (certified clique, Lemma `lemma:W`, standing hypotheses of the shell theorems) | ✓ |
+| `CLModel.lean` | The Chung-Lu graph as a probability space; independence and conditioning on disjoint edge sets; E\|∂X\| = φ(X), E[W(∂X)] = H(X), variances (Lemmas `lemma:whalo`, `lemma:whaloweight`) | ✓ |
+| `Chernoff.lean` | The multiplicative Chernoff bound `eqn:chernoff` | ✓ |
+| `ProbFamily.lean` | Convergence in probability for a family of probability spaces (Markov, Chebyshev) | ✓ |
+| `GreedyClique.lean` | The central clique as a random set; `eq:greedy-independence`; Theorems `thm:clique-size`, `thm:clique-weight` in full | ✓ |
+| `CentralHaloProb.lean` | Theorems `thm:central-halo-size`, `thm:central-halo-weight`, `thm:maincliquehalo` and Corollary `cor:certified-halo-weight` in full | ✓ |
+| `Exploration.lean`, `ExplorationFinal.lean` | Deferred decisions, `eqn:conditional-means`, `eqn:good-event-bound`; Theorems `thm:main-shells-martingale`, `thm:main-shells-uniform`, Corollaries `cor:main-shells-growth`, `cor:ball-small` in full | ✓ |
+| `ExploreLemma.lean` | Lemma `lemma:explore` | ✓ |
 
 Statements are kept as close to the paper as Lean allows; where Lean
 forces an extra hypothesis or a sharper formulation, this is recorded

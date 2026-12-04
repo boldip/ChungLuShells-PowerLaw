@@ -20,3 +20,11 @@ import ChungLuShells.AsymShells
 import ChungLuShells.AsymHarmonic
 import ChungLuShells.AsymModel
 import ChungLuShells.HarmGiant
+import ChungLuShells.Chernoff
+import ChungLuShells.CLModel
+import ChungLuShells.ProbFamily
+import ChungLuShells.GreedyClique
+import ChungLuShells.CentralHaloProb
+import ChungLuShells.Exploration
+import ChungLuShells.ExplorationFinal
+import ChungLuShells.ExploreLemma
